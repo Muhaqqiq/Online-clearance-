@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="theme-color"
+    content="#0F2D6B"
+  >
+
+  <meta
+    name="description"
+    content="Create your student account for the Online Clearance Management System."
+  >
+
+  <meta
+    name="apple-mobile-web-app-capable"
+    content="yes"
+  >
+
+  <meta
+    name="apple-mobile-web-app-status-bar-style"
+    content="default"
+  >
+
+  <meta
+    name="apple-mobile-web-app-title"
+    content="Online Clearance"
+  >
+
+  <title>Create Student Account | Online Clearance</title>
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+
+  <style>
+
+    /* =====================================================
+       PAGE
+    ===================================================== */
+    :root {
+  --institution-primary: #0F2D6B;
+  --institution-secondary: #D4AF37;
+}
+
+    .account-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+    }
+
+
+    /* =====================================================
+       HEADER
+    ===================================================== */
+
+    .account-header {
+      width: 100%;
+      background: #0F2D6B;
+      color: #ffffff;
+      border-bottom: 6px solid #D4AF37;
+    }
+
+    .account-header-inner {
+      width: 100%;
+      max-width: 1100px;
+      margin: auto;
+      padding: 15px 20px;
+      box-sizing: border-box;
+
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .institution-logo {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 3px;
+      box-sizing: border-box;
+    }
+
+    .institution-header-info {
+      min-width: 0;
+    }
+
+    .institution-header-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .institution-header-short {
+      margin: 3px 0 0;
+      color: #D4AF37;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+
+    /* =====================================================
+       MAIN
+    ===================================================== */
+
+    .account-main {
+      flex: 1;
+
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+
+      padding: 38px 15px 50px;
+      box-sizing: border-box;
+    }
+
+    .account-container {
+      width: 100%;
+      max-width: 470px;
+      margin: 0 auto;
+    }
+
+
+    /* =====================================================
+       CARD
+    ===================================================== */
+
+    .account-card {
+      width: 100%;
+      background: #ffffff;
+
+      border: 1px solid #dce1e8;
+      border-radius: 15px;
+
+      padding: 27px 28px;
+
+      box-sizing: border-box;
+
+      box-shadow:
+        0 8px 28px rgba(15, 45, 107, 0.08);
+    }
+
+
+    /* =====================================================
+       TITLE
+    ===================================================== */
+
+    .account-title {
+      text-align: center;
+
+      margin: 0 0 7px;
+
+      color: #0F2D6B;
+
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .account-subtitle {
+      text-align: center;
+
+      margin: 0 0 25px;
+
+      color: #64748b;
+
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+
+    /* =====================================================
+       VERIFIED INFORMATION
+    ===================================================== */
+
+    .verified-info-box {
+      background: #f8fafc;
+
+      border: 1px solid #dbe3ed;
+
+      border-radius: 11px;
+
+      padding: 15px;
+
+      margin-bottom: 23px;
+    }
+
+    .verified-info-title {
+      margin: 0 0 12px;
+
+      color: #0F2D6B;
+
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .verified-field {
+      margin-bottom: 13px;
+    }
+
+    .verified-field:last-child {
+      margin-bottom: 0;
+    }
+
+    .verified-field-label {
+      display: block;
+
+      color: #64748b;
+
+      font-size: 11px;
+      font-weight: 700;
+
+      margin-bottom: 5px;
+    }
+
+    .verified-field-value {
+      width: 100%;
+
+      min-height: 43px;
+
+      display: flex;
+      align-items: center;
+
+      box-sizing: border-box;
+
+      padding: 9px 12px;
+
+      background: #ffffff;
+
+      border: 1px solid #d6dce5;
+
+      border-radius: 8px;
+
+      color: #1f2937;
+
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .verified-note {
+      margin-top: 10px;
+
+      color: #64748b;
+
+      font-size: 11px;
+
+      line-height: 1.5;
+    }
+
+
+    /* =====================================================
+       FORM
+    ===================================================== */
+
+    .account-form-group {
+      margin-bottom: 17px;
+    }
+
+    .account-label {
+      display: block;
+
+      color: #0F2D6B;
+
+      font-size: 13px;
+      font-weight: 700;
+
+      margin-bottom: 7px;
+    }
+
+    .account-input-wrapper {
+      position: relative;
+    }
+
+    .account-input {
+      width: 100%;
+      height: 48px;
+
+      box-sizing: border-box;
+
+      border: 1px solid #d1d5db;
+
+      border-radius: 9px;
+
+      background: #ffffff;
+
+      color: #1f2937;
+
+      font-size: 14px;
+
+      padding: 0 12px;
+
+      outline: none;
+
+      transition:
+        border-color .2s,
+        box-shadow .2s;
+    }
+
+    .account-input:focus {
+      border-color: #0F2D6B;
+
+      box-shadow:
+        0 0 0 3px rgba(15, 45, 107, 0.09);
+    }
+
+    .account-input::placeholder {
+      color: #9ca3af;
+    }
+
+
+    /* =====================================================
+       PASSWORD
+    ===================================================== */
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper .account-input {
+      padding-right: 65px;
+    }
+
+    .password-toggle {
+      position: absolute;
+
+      right: 10px;
+      top: 50%;
+
+      transform: translateY(-50%);
+
+      border: none;
+      background: transparent;
+
+      color: #0F2D6B;
+
+      font-size: 11px;
+      font-weight: 800;
+
+      cursor: pointer;
+    }
+
+
+    /* =====================================================
+       PASSWORD HELP
+    ===================================================== */
+
+    .field-help {
+      display: block;
+
+      color: #64748b;
+
+      font-size: 11px;
+
+      margin-top: 5px;
+    }
+
+
+    /* =====================================================
+       TERMS
+    ===================================================== */
+
+    .terms-box {
+      display: flex;
+
+      align-items: flex-start;
+
+      gap: 8px;
+
+      margin: 19px 0;
+    }
+
+    .terms-box input {
+      width: 16px;
+      height: 16px;
+
+      min-width: 16px;
+
+      margin-top: 2px;
+
+      accent-color: #0F2D6B;
+
+      cursor: pointer;
+    }
+
+    .terms-box label {
+      color: #64748b;
+
+      font-size: 11px;
+
+      line-height: 1.5;
+
+      cursor: pointer;
+    }
+
+    .terms-box a {
+      color: #0F2D6B;
+
+      font-weight: 800;
+
+      text-decoration: none;
+    }
+
+    .terms-box a:hover {
+      text-decoration: underline;
+    }
+
+
+    /* =====================================================
+       MESSAGE
+    ===================================================== */
+
+    .account-message {
+      display: none;
+
+      border-radius: 9px;
+
+      padding: 11px 13px;
+
+      margin-bottom: 16px;
+
+      font-size: 12px;
+
+      line-height: 1.5;
+    }
+
+    .account-message.error {
+      display: block;
+
+      background: #fff1f2;
+
+      border: 1px solid #fecdd3;
+
+      color: #9f1239;
+    }
+
+    .account-message.success {
+      display: block;
+
+      background: #f0fdf4;
+
+      border: 1px solid #bbf7d0;
+
+      color: #166534;
+    }
+
+
+    /* =====================================================
+       CREATE ACCOUNT BUTTON
+    ===================================================== */
+
+    .create-account-button {
+      width: 100%;
+
+      height: 50px;
+
+      border: none;
+
+      border-radius: 9px;
+
+      background: #0F2D6B;
+
+      color: #ffffff;
+
+      font-size: 14px;
+
+      font-weight: 800;
+
+      cursor: pointer;
+
+      transition:
+        opacity .2s,
+        transform .15s,
+        box-shadow .2s;
+    }
+
+    .create-account-button:hover {
+      box-shadow:
+        0 6px 18px rgba(15, 45, 107, 0.20);
+    }
+
+    .create-account-button:active {
+      transform: scale(.99);
+    }
+
+    .create-account-button:disabled {
+      cursor: not-allowed;
+
+      opacity: .65;
+
+      box-shadow: none;
+    }
+
+
+    /* =====================================================
+       VERIFY AGAIN
+    ===================================================== */
+
+    .verify-again {
+      text-align: center;
+
+      margin-top: 18px;
+
+      font-size: 12px;
+
+      color: #64748b;
+    }
+
+    .verify-again a {
+      color: #0F2D6B;
+
+      font-weight: 800;
+
+      text-decoration: none;
+    }
+
+    .verify-again a:hover {
+      text-decoration: underline;
+    }
+
+
+    /* =====================================================
+       SECURITY NOTE
+    ===================================================== */
+
+    .security-note {
+      margin-top: 18px;
+
+      padding: 11px 12px;
+
+      background: #f8fafc;
+
+      border: 1px solid #e5e7eb;
+
+      border-radius: 8px;
+
+      color: #64748b;
+
+      font-size: 10.5px;
+
+      line-height: 1.55;
+
+      text-align: center;
+    }
+
+    .security-note strong {
+      color: #0F2D6B;
+    }
+
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+
+    .account-footer {
+      width: 100%;
+
+      background: #0F2D6B;
+
+      border-top: 5px solid #D4AF37;
+
+      color: #ffffff;
+
+      text-align: center;
+
+      padding: 17px 15px;
+
+      box-sizing: border-box;
+    }
+
+    .account-footer p {
+      margin: 3px 0;
+
+      font-size: 11px;
+    }
+
+    .footer-gold {
+      color: #D4AF37;
+    }
+
+
+    /* =====================================================
+       TERMS MODAL
+    ===================================================== */
+
+    .terms-modal {
+      position: fixed;
+
+      inset: 0;
+
+      background: rgba(0, 0, 0, 0.55);
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding: 15px;
+
+      z-index: 1000;
+    }
+
+    .terms-modal.hidden {
+      display: none;
+    }
+
+    .terms-modal-box {
+      width: 100%;
+
+      max-width: 500px;
+
+      max-height: 82vh;
+
+      overflow-y: auto;
+
+      background: #ffffff;
+
+      border-radius: 13px;
+
+      padding: 22px;
+
+      box-sizing: border-box;
+    }
+
+    .terms-modal-box h2 {
+      margin: 0 0 13px;
+
+      color: #0F2D6B;
+
+      font-size: 20px;
+    }
+
+    .terms-modal-box p,
+    .terms-modal-box li {
+      color: #64748b;
+
+      font-size: 12px;
+
+      line-height: 1.7;
+    }
+
+    .terms-modal-actions {
+      display: flex;
+
+      justify-content: flex-end;
+
+      gap: 8px;
+
+      margin-top: 18px;
+    }
+
+    .terms-modal-actions button {
+      border: none;
+
+      border-radius: 8px;
+
+      padding: 9px 15px;
+
+      cursor: pointer;
+
+      font-size: 12px;
+
+      font-weight: 700;
+    }
+
+    .terms-close {
+      background: #e5e7eb;
+
+      color: #374151;
+    }
+
+    .terms-accept {
+      background: #0F2D6B;
+
+      color: #ffffff;
+    }
+
+
+    /* =====================================================
+       LOADING
+    ===================================================== */
+
+    .loading-spinner {
+      width: 16px;
+
+      height: 16px;
+
+      border: 2px solid rgba(255,255,255,.4);
+
+      border-top-color: #ffffff;
+
+      border-radius: 50%;
+
+      display: inline-block;
+
+      vertical-align: middle;
+
+      margin-right: 7px;
+
+      animation: spin .7s linear infinite;
+    }
+
+    @keyframes spin {
+
+      to {
+        transform: rotate(360deg);
+      }
+
+    }
+
+
+    /* =====================================================
+       MOBILE
+    ===================================================== */
+
+    @media (max-width: 600px) {
+
+      .account-header-inner {
+        padding: 13px 15px;
+      }
+
+      .institution-logo {
+        width: 46px;
+        height: 46px;
+      }
+
+      .institution-header-name {
+        font-size: 15px;
+      }
+
+      .institution-header-short {
+        font-size: 10px;
+      }
+
+      .account-main {
+        padding: 28px 12px 40px;
+      }
+
+      .account-card {
+        padding: 22px 17px;
+        border-radius: 13px;
+      }
+
+      .account-title {
+        font-size: 22px;
+      }
+
+      .account-subtitle {
+        font-size: 12px;
+      }
+
+    }
+
+
+    /* =====================================================
+       SMALL PHONES
+    ===================================================== */
+
+    @media (max-width: 380px) {
+
+      .account-main {
+        padding-left: 9px;
+        padding-right: 9px;
+      }
+
+      .account-card {
+        padding: 19px 14px;
+      }
+
+      .verified-field-value {
+        font-size: 13px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+<div class="account-page">
+
+
+  <!-- ===================================================
+       HEADER
+  ==================================================== -->
+
+  <header class="account-header">
+
+    <div class="account-header-inner">
+
+      <img
+        src="logo.png"
+        alt="Institution Logo"
+        id="institutionLogo"
+        class="institution-logo"
+      >
+
+      <div class="institution-header-info">
+
+        <h1
+          id="institutionName"
+          class="institution-header-name"
+        >
+          Institution
+        </h1>
+
+        <p
+          id="institutionShortName"
+          class="institution-header-short"
+        >
+          Student Account Creation
+        </p>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- ===================================================
+       MAIN
+  ==================================================== -->
+
+  <main class="account-main">
+
+    <div class="account-container">
+
+
+      <div class="account-card">
+
+
+        <h2 class="account-title">
+          Create Your Account
+        </h2>
+
+
+        <p class="account-subtitle">
+          Create your student account using your verified
+          student information.
+        </p>
+
+
+        <!-- =================================================
+             VERIFIED INFORMATION
+        ================================================== -->
+
+        <div class="verified-info-box">
+
+          <h3 class="verified-info-title">
+            Verified Student Information
+          </h3>
+
+
+          <!-- FULL NAME -->
+
+          <div class="verified-field">
+
+            <span class="verified-field-label">
+              Full Name
+            </span>
+
+            <div
+              id="studentFullName"
+              class="verified-field-value"
+            >
+              Loading...
+            </div>
+
+          </div>
+
+
+          <!-- MATRIC NUMBER -->
+
+          <div class="verified-field">
+
+            <span class="verified-field-label">
+              Matric / Registration Number
+            </span>
+
+            <div
+              id="studentMatricNumber"
+              class="verified-field-value"
+            >
+              Loading...
+            </div>
+
+          </div>
+
+
+          <div class="verified-note">
+            🔒 This verified information cannot be changed.
+          </div>
+
+        </div>
+
+
+        <!-- =================================================
+             ERROR / SUCCESS MESSAGE
+        ================================================== -->
+
+        <div
+          id="accountMessage"
+          class="account-message"
+          role="alert"
+        ></div>
+
+
+        <!-- =================================================
+             ACCOUNT FORM
+        ================================================== -->
+
+        <form
+          id="accountCreationForm"
+          novalidate
+        >
+
+
+          <!-- EMAIL -->
+
+          <div class="account-form-group">
+
+            <label
+              for="email"
+              class="account-label"
+            >
+              Email Address
+            </label>
+
+            <input
+              type="email"
+              id="email"
+              class="account-input"
+              placeholder="Enter your email address"
+              autocomplete="email"
+              required
+            >
+
+          </div>
+
+
+          <!-- PASSWORD -->
+
+          <div class="account-form-group">
+
+            <label
+              for="password"
+              class="account-label"
+            >
+              Password
+            </label>
+
+
+            <div class="password-wrapper">
+
+              <input
+                type="password"
+                id="password"
+                class="account-input"
+                placeholder="Create a password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              >
+
+              <button
+                type="button"
+                id="togglePassword"
+                class="password-toggle"
+              >
+                Show
+              </button>
+
+            </div>
+
+
+            <small class="field-help">
+              Password must contain at least 8 characters.
+            </small>
+
+          </div>
+
+
+          <!-- CONFIRM PASSWORD -->
+
+          <div class="account-form-group">
+
+            <label
+              for="confirmPassword"
+              class="account-label"
+            >
+              Confirm Password
+            </label>
+
+
+            <div class="password-wrapper">
+
+              <input
+                type="password"
+                id="confirmPassword"
+                class="account-input"
+                placeholder="Confirm your password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              >
+
+              <button
+                type="button"
+                id="toggleConfirmPassword"
+                class="password-toggle"
+              >
+                Show
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- TERMS -->
+
+          <div class="terms-box">
+
+            <input
+              type="checkbox"
+              id="agreeTerms"
+              required
+            >
+
+            <label for="agreeTerms">
+
+              I agree to the
+              <a
+                href="#"
+                id="termsLink"
+              >
+                Terms and Conditions
+              </a>
+              of the system.
+
+            </label>
+
+          </div>
+
+
+          <!-- CREATE ACCOUNT -->
+
+          <button
+            type="submit"
+            id="createAccountButton"
+            class="create-account-button"
+          >
+            Create Account
+          </button>
+
+
+        </form>
+
+
+        <!-- =================================================
+             VERIFY AGAIN
+        ================================================== -->
+
+        <div class="verify-again">
+
+          Need to verify your information again?
+
+          <a
+            href="verify-student.html"
+            id="verifyAgainLink"
+          >
+            Verify Again
+          </a>
+
+        </div>
+
+
+        <!-- =================================================
+             SECURITY NOTE
+        ================================================== -->
+
+        <div class="security-note">
+
+          <strong>Security Notice:</strong>
+
+          Your name and matriculation number were obtained
+          from your verified student record and cannot be
+          modified during account creation.
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- ===================================================
+       FOOTER
+  ==================================================== -->
+
+  <footer class="account-footer">
+
+    <p>
+      ©
+      <span id="currentYear"></span>
+      Online Clearance Management System.
+    </p>
+
+    <p class="footer-gold">
+      Secure Digital Student Services
+    </p>
+
+  </footer>
+
+
+</div>
+
+
+<!-- =====================================================
+     TERMS MODAL
+====================================================== -->
+
+<div
+  id="termsModal"
+  class="terms-modal hidden"
+>
+
+  <div class="terms-modal-box">
+
+    <h2>
+      Terms and Conditions
+    </h2>
+
+
+        <p>
+      By creating an account, you confirm
+    that the
+      information displayed on this page
+    belongs to you
+      and was successfully verified through
+    your
+      institution's student record.
+    </p>
+
+    <ul>
+
+      <li>
+        Your verified student information
+      cannot be
+        changed during account creation.
+      </li>
+
+      <li>
+        You are responsible for keeping your
+      email and
+        password secure.
+      </li>
+
+      <li>
+        Your account should only be used by
+      you.
+      </li>
+
+      <li>
+        Providing false information or
+      attempting to
+        create an account using another
+      student's record
+        is prohibited.
+      </li>
+
+    </ul>
+
+    <div class="terms-modal-actions">
+
+      <button
+        type="button"
+        id="closeTerms"
+        class="terms-close"
+      >
+        Close
+      </button>
+
+      <button
+        type="button"
+        id="acceptTerms"
+        class="terms-accept"
+      >
+        I Agree
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script
+  type="module"
+  src="account-creation.js"
+></script>
+
+</body>
+
+</html>

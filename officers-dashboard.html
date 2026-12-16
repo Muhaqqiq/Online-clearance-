@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2D6B" id="themeColor">
+<meta name="description" content="Institution Officer Dashboard">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Online Clearance">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="officer-dashboard.css">
+<style id="dashboard-structure-safety">
+*,
+*::before,
+*::after{
+box-sizing:border-box;
+}
+html,
+body{
+width:100%;
+max-width:100%;
+margin:0;
+padding:0;
+overflow-x:hidden;
+}
+.officer-dashboard-app{
+width:100%;
+max-width:100%;
+min-height:100vh;
+}
+.main-area,
+.dashboard-content{
+min-width:0;
+max-width:100%;
+}
+.table-wrapper{
+max-width:100%;
+overflow-x:auto;
+-webkit-overflow-scrolling:touch;
+}
+img{
+max-width:100%;
+}
+button,
+input,
+select,
+textarea{
+font:inherit;
+}
+@media(max-width:768px){
+.main-area{
+width:100%;
+min-width:0;
+}
+.dashboard-content{
+width:100%;
+min-width:0;
+}
+.top-header,
+.top-header-left,
+.top-header-right{
+min-width:0;
+}
+.page-heading,
+.header-profile-info{
+min-width:0;
+}
+.page-heading h1,
+.header-profile-info strong{
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
+}
+.quick-actions-grid,
+.statistics-grid,
+.dashboard-two-columns,
+.feature-placeholder-grid,
+.settings-grid,
+.clearance-grid{
+min-width:0;
+max-width:100%;
+}
+.welcome-card{
+min-width:0;
+max-width:100%;
+}
+}
+</style>
+</head>
+<body>
+<div class="officer-dashboard-app" id="officerDashboardApp">
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<aside class="sidebar" id="sidebar" aria-label="Officer navigation">
+<div class="sidebar-brand">
+<div class="sidebar-logo-wrapper">
+<img src="logo.png" id="sidebarInstitutionLogo" data-institution-logo="true" class="sidebar-logo" alt="Institution Logo">
+</div>
+<div class="sidebar-brand-info">
+<h2 id="sidebarInstitutionName" class="sidebar-institution-name">Loading...</h2>
+<span class="sidebar-admin-label">Clearance Officer</span>
+</div>
+<button type="button" class="sidebar-close-button" id="sidebarCloseButton" aria-label="Close navigation menu">×</button>
+</div>
+<nav class="sidebar-navigation" aria-label="Officer Navigation">
+<div class="navigation-section">
+<span class="navigation-section-title">Overview</span>
+<button type="button" class="nav-item active" data-section="dashboard">
+<span class="nav-icon">🏠</span>
+<span class="nav-text">Dashboard</span>
+</button>
+</div>
+<div class="navigation-section">
+<span class="navigation-section-title">Students</span>
+<button type="button" class="nav-item" data-section="students">
+<span class="nav-icon">👨‍🎓</span>
+<span class="nav-text">Students</span>
+<span class="nav-badge" id="studentNavCount">0</span>
+</button>
+<button type="button" class="nav-item" data-section="verification">
+<span class="nav-icon">🔍</span>
+<span class="nav-text">Verification</span>
+</button>
+</div>
+<div class="navigation-section">
+<span class="navigation-section-title">Clearance</span>
+<button type="button" class="nav-item" data-section="clearance">
+<span class="nav-icon">📋</span>
+<span class="nav-text">My Clearance</span>
+<span class="nav-badge" id="pendingNavCount">0</span>
+</button>
+<button type="button" class="nav-item" data-section="documents">
+<span class="nav-icon">📄</span>
+<span class="nav-text">Documents</span>
+</button>
+</div>
+<div class="navigation-section">
+<span class="navigation-section-title">Management</span>
+<button type="button" class="nav-item" data-section="activity">
+<span class="nav-icon">📝</span>
+<span class="nav-text">Activity Log</span>
+</button>
+<button type="button" class="nav-item" data-section="notifications">
+<span class="nav-icon">🔔</span>
+<span class="nav-text">Notifications</span>
+<span class="nav-badge" id="notificationNavCount">0</span>
+</button>
+</div>
+</nav>
+<div class="sidebar-footer">
+<button type="button" class="sidebar-footer-button" id="sidebarProfileButton">
+<span class="footer-button-icon">👤</span>
+<span>My Profile</span>
+</button>
+<button type="button" class="sidebar-footer-button logout-button" id="logoutButton">
+<span class="footer-button-icon">🚪</span>
+<span>Logout</span>
+</button>
+</div>
+</aside>
+<div class="main-area">
+<header class="top-header">
+<div class="top-header-left">
+<button type="button" class="mobile-menu-button" id="mobileMenuButton" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+<div class="page-heading">
+<span class="page-heading-small" id="headerInstitutionShortName">Institution</span>
+<h1 id="pageTitle">Officer Dashboard</h1>
+</div>
+</div>
+<div class="top-header-right">
+<button type="button" class="header-icon-button" id="notificationButton" aria-label="Notifications">
+🔔
+<span class="notification-dot" id="notificationDot"></span>
+</button>
+<button type="button" class="header-profile" id="headerProfileButton">
+<div class="header-profile-avatar" id="headerProfileAvatar">OF</div>
+<div class="header-profile-info">
+<strong id="headerOfficerName">Loading...</strong>
+<span id="headerOfficerRole">Clearance Officer</span>
+</div>
+<span class="profile-arrow">▼</span>
+</button>
+</div>
+</header>
+<main class="dashboard-content">
+<div id="dashboardMessage" class="dashboard-message hidden"></div>
+<section class="dashboard-section active" id="section-dashboard">
+<div class="welcome-card">
+<div class="welcome-content">
+<span class="welcome-label">Welcome back</span>
+<h2 id="welcomeOfficerName">Officer</h2>
+<p>
+Manage your assigned clearance duties, verify student documents and monitor your clearance activities from one place.
+</p>
+</div>
+<div class="welcome-logo">
+<img src="logo.png" id="welcomeInstitutionLogo" data-institution-logo="true" alt="Institution Logo">
+</div>
+</div>
+<div class="section-heading">
+<div>
+<h2>Quick Actions</h2>
+<p>Common officer tasks</p>
+</div>
+</div>
+<div class="quick-actions-grid">
+<button type="button" class="quick-action-card" data-section="students">
+<span class="quick-action-icon">👨‍🎓</span>
+<span class="quick-action-title">View Students</span>
+<span class="quick-action-description">Search and view student records</span>
+</button>
+<button type="button" class="quick-action-card" data-section="verification">
+<span class="quick-action-icon">🔍</span>
+<span class="quick-action-title">Verify Student</span>
+<span class="quick-action-description">Review student information and documents</span>
+</button>
+<button type="button" class="quick-action-card" data-section="clearance">
+<span class="quick-action-icon">📋</span>
+<span class="quick-action-title">My Clearance</span>
+<span class="quick-action-description">Review students assigned to you</span>
+</button>
+<button type="button" class="quick-action-card" data-section="documents">
+<span class="quick-action-icon">📄</span>
+<span class="quick-action-title">Documents</span>
+<span class="quick-action-description">Review submitted clearance documents</span>
+</button>
+<button type="button" class="quick-action-card" data-section="activity">
+<span class="quick-action-icon">📝</span>
+<span class="quick-action-title">Activity Log</span>
+<span class="quick-action-description">View your recent administrative activity</span>
+</button>
+<button type="button" class="quick-action-card" data-section="notifications">
+<span class="quick-action-icon">🔔</span>
+<span class="quick-action-title">Notifications</span>
+<span class="quick-action-description">View important system notifications</span>
+</button>
+</div>
+<div class="section-heading statistics-heading">
+<div>
+<h2>Clearance Overview</h2>
+<p>Current statistics for your assigned duties</p>
+</div>
+</div>
+<div class="statistics-grid">
+<div class="stat-card">
+<div class="stat-card-top">
+<div class="stat-icon students-icon">👨‍🎓</div>
+<span class="stat-label">Assigned Students</span>
+</div>
+<strong class="stat-number" id="totalAssignedStudents">—</strong>
+<span class="stat-description">Students assigned to you</span>
+</div>
+<div class="stat-card">
+<div class="stat-card-top">
+<div class="stat-icon pending-icon">⏳</div>
+<span class="stat-label">Pending</span>
+</div>
+<strong class="stat-number" id="totalPendingClearance">—</strong>
+<span class="stat-description">Awaiting your action</span>
+</div>
+<div class="stat-card">
+<div class="stat-card-top">
+<div class="stat-icon verified-icon">✓</div>
+<span class="stat-label">Approved</span>
+</div>
+<strong class="stat-number" id="totalApprovedClearance">—</strong>
+<span class="stat-description">Clearance items approved</span>
+</div>
+<div class="stat-card">
+<div class="stat-card-top">
+<div class="stat-icon rejected-icon">!</div>
+<span class="stat-label">Issues</span>
+</div>
+<strong class="stat-number" id="totalIssuesClearance">—</strong>
+<span class="stat-description">Items requiring attention</span>
+</div>
+</div>
+<div class="dashboard-two-columns">
+<div class="dashboard-panel">
+<div class="panel-header">
+<div>
+<h3>Recent Activity</h3>
+<p>Your latest officer activities</p>
+</div>
+<button type="button" class="panel-link" data-section="activity">View All</button>
+</div>
+<div class="activity-list" id="recentActivityList">
+<div class="empty-state small">
+<span class="empty-icon">📝</span>
+<p>No recent activities yet.</p>
+</div>
+</div>
+</div>
+<div class="dashboard-panel">
+<div class="panel-header">
+<div>
+<h3>Clearance Progress</h3>
+<p>Your current assignment progress</p>
+</div>
+<button type="button" class="panel-link" data-section="clearance">Manage</button>
+</div>
+<div class="clearance-summary">
+<div class="progress-summary">
+<div class="progress-summary-top">
+<span>Overall Progress</span>
+<strong id="clearancePercentage">0%</strong>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" id="clearanceProgress" style="width:0%"></div>
+</div>
+</div>
+<div class="clearance-mini-grid">
+<div>
+<strong id="clearancePendingMini">0</strong>
+<span>Pending</span>
+</div>
+<div>
+<strong id="clearanceApprovedMini">0</strong>
+<span>Approved</span>
+</div>
+<div>
+<strong id="clearanceIssueMini">0</strong>
+<span>Issues</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="dashboard-section" id="section-students">
+<div class="section-header-large">
+<div>
+<span class="section-kicker">Student Management</span>
+<h2>Students</h2>
+<p>Search and review student records assigned to your clearance duties.</p>
+</div>
+</div>
+<div class="management-toolbar">
+<div class="search-box">
+<span>🔍</span>
+<input type="search" id="studentSearch" placeholder="Search by name, matric or JAMB number...">
+</div>
+<button type="button" class="secondary-button" id="refreshStudentsButton">↻ Refresh</button>
+</div>
+<div class="dashboard-panel table-panel">
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Student</th>
+<th>Matric Number</th>
+<th>Programme</th>
+<th>Level</th>
+<th>Clearance Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="studentsTableBody">
+<tr>
+<td colspan="6" class="table-empty">Loading students...</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section class="dashboard-section" id="section-verification">
+<div class="section-header-large">
+<div>
+<span class="section-kicker">Student Verification</span>
+<h2>Verification</h2>
+<p>Verify student information and review submitted records.</p>
+</div>
+</div>
+<div class="dashboard-panel verification-search-panel">
+<div class="panel-header">
+<div>
+<h3>Find Student</h3>
+<p>Enter a matriculation number to review a student.</p>
+</div>
+</div>
+<div class="verification-search-form">
+<div class="search-box">
+<span>🔍</span>
+<input type="search" id="verificationSearch" placeholder="Enter matric number...">
+</div>
+<button type="button" class="primary-button" id="verifyStudentSearchButton">Search Student</button>
+</div>
+</div>
+<div class="dashboard-panel" id="verificationResultPanel">
+<div class="empty-state">
+<span class="empty-icon">🔍</span>
+<h3>No student selected</h3>
+<p>Search for a student to begin verification.</p>
+</div>
+</div>
+</section>
+<section class="dashboard-section" id="section-clearance">
+<div class="section-header-large">
+<div>
+<span class="section-kicker">Clearance Management</span>
+<h2>My Clearance</h2>
+<p>Review students and clearance items assigned to you.</p>
+</div>
+<button type="button" class="secondary-button" id="refreshClearanceButton">↻ Refresh</button>
+</div>
+<div class="clearance-filter-bar">
+<div class="search-box">
+<span>🔍</span>
+<input type="search" id="clearanceSearch" placeholder="Search student or matric number...">
+</div>
+<select id="clearanceStatusFilter" class="filter-select">
+<option value="all">All Status</option>
+<option value="pending">Pending</option>
+<option value="approved">Approved</option>
+<option value="issue">Issue</option>
+<option value="completed">Completed</option>
+</select>
+</div>
+<div class="dashboard-panel table-panel">
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Student</th>
+<th>Matric Number</th>
+<th>Clearance Item</th>
+<th>Submitted</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="clearanceTableBody">
+<tr>
+<td colspan="6" class="table-empty">Loading clearance records...</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section class="dashboard-section" id="section-documents">
+<div class="section-header-large">
+<div>
+<span class="section-kicker">Document Review</span>
+<h2>Documents</h2>
+<p>Review documents submitted by students for clearance.</p>
+</div>
+<button type="button" class="secondary-button" id="refreshDocumentsButton">↻ Refresh</button>
+</div>
+<div class="management-toolbar">
+<div class="search-box">
+<span>🔍</span>
+<input type="search" id="documentSearch" placeholder="Search student, matric or document...">
+</div>
+<select id="documentStatusFilter" class="filter-select">
+<option value="all">All Documents</option>
+<option value="pending">Pending Review</option>
+<option value="approved">Approved</option>
+<option value="issue">Issue</option>
+</select>
+</div>
+<div class="dashboard-panel table-panel">
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Student</th>
+<th>Document</th>
+<th>Submitted</th>
+<th>Status</th>
+<th>Reviewed By</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="documentsTableBody">
+<tr>
+<td colspan="6" class="table-empty">Loading documents...</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="dashboard-section" id="section-activity">
+<div class="section-header-large">
+<div>
+<span class="section-kicker">Security & Audit</span>
+<h2>Activity Log</h2>
+<p>Monitor your recent administrative activities.</p>
+</div>
+<button type="button" class="secondary-button" id="refreshActivityButton">↻ Refresh</button>
+</div>
+<div class="dashboard-panel table-panel">
+<div class="activity-filter-bar">
+<div class="search-box">
+<span>🔍</span>
+<input type="search" id="activitySearch" placeholder="Search activity...">
+</div>
+<select id="activityFilter" class="filter-select">
+<option value="all">All Activities</option>
+<option value="verification">Verification</option>
+<option value="clearance">Clearance</option>
+<option value="document">Documents</option>
+<option value="student">Students</option>
+</select>
+</div>
+<div class="activity-log-list">
+<div id="activityLogList" class="activity-log-container">
+<div class="empty-state">
+<span class="empty-icon">📝</span>
+<h3>No activity records</h3>
+<p>Your administrative activities will appear here.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="dashboard-section" id="section-notifications">
+<div class="section-header-large">
+<div>
+<span class="section-kicker">System Updates</span>
+<h2>Notifications</h2>
+<p>View important notifications related to your officer duties.</p>
+</div>
+<button type="button" class="secondary-button" id="markAllNotificationsButton">✓ Mark All as Read</button>
+</div>
+<div class="dashboard-panel">
+<div class="notification-page-list" id="notificationPageList">
+<div class="empty-state">
+<span class="empty-icon">🔔</span>
+<h3>No notifications</h3>
+<p>New notifications will appear here.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="dashboard-section" id="section-profile">
+<div class="section-header-large">
+<div>
+<span class="section-kicker">Account</span>
+<h2>My Profile</h2>
+<p>View and manage your officer account information.</p>
+</div>
+</div>
+<div class="profile-page-card">
+<div class="profile-large-avatar">
+<span id="profileAvatar">OF</span>
+</div>
+<div class="profile-information">
+<h3 id="profileFullName">Loading...</h3>
+<span class="role-badge" id="profileRole">Clearance Officer</span>
+<div class="profile-detail-list">
+<div>
+<span>Email</span>
+<strong id="profileEmail">Loading...</strong>
+</div>
+<div>
+<span>Institution</span>
+<strong id="profileInstitution">Loading...</strong>
+</div>
+<div>
+<span>Department</span>
+<strong id="profileDepartment">Loading...</strong>
+</div>
+<div>
+<span>Officer Status</span>
+<strong id="profileStatus">Loading...</strong>
+</div>
+</div>
+<div class="profile-actions">
+<button type="button" class="primary-button" id="editProfileButton">Edit Profile</button>
+<button type="button" class="secondary-button" id="changePasswordButton">Change Password</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="dashboard-footer">
+<div>
+<strong id="footerInstitutionName">Online Clearance Management System</strong>
+<span>Secure Digital Student Services</span>
+</div>
+<div>
+<span>© <span id="currentYear"></span> All Rights Reserved.</span>
+</div>
+</footer>
+</div>
+<div class="notification-panel" id="notificationPanel">
+<div class="notification-panel-header">
+<div>
+<h3>Notifications</h3>
+<span>Recent system notifications</span>
+</div>
+<button type="button" id="closeNotificationPanel">×</button>
+</div>
+<div class="notification-list" id="notificationList">
+<div class="empty-state small">
+<span class="empty-icon">🔔</span>
+<p>No new notifications.</p>
+</div>
+</div>
+</div>
+<div class="profile-dropdown" id="profileDropdown">
+<button type="button" data-profile-action="profile">👤 My Profile</button>
+<button type="button" data-profile-action="notifications">🔔 Notifications</button>
+<div class="dropdown-divider"></div>
+<button type="button" data-profile-action="logout" class="dropdown-logout">🚪 Logout</button>
+</div>
+<div class="dashboard-loading" id="dashboardLoading">
+<div class="loading-card">
+<div class="loading-spinner"></div>
+<h3>Loading Dashboard</h3>
+<p>Please wait while your institution and officer data are loaded.</p>
+</div>
+</div>
+<div class="modal-overlay hidden" id="modalOverlay">
+<div class="modal-card" id="modalCard">
+<button type="button" class="modal-close" id="modalClose" aria-label="Close">×</button>
+<div id="modalContent"></div>
+</div>
+</div>
+<script type="module" src="officer-dashboard.js"></script>
+<script>
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("service-worker.js").catch(error=>{
+console.warn("Service worker registration failed:",error);
+});
+});
+}
+</script>
+</div>
+</body>
+</html>

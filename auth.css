@@ -1,0 +1,821 @@
+/* =====================================================
+   ONLINE CLEARANCE MANAGEMENT SYSTEM
+   AUTHENTICATION STYLES
+===================================================== */
+
+
+/* =====================================================
+   AUTH PAGE
+===================================================== */
+
+.auth-page {
+
+  min-height: 100vh;
+
+  margin: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      #f4f7fc 0%,
+      #ffffff 100%
+    );
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  color: #1f2937;
+
+}
+
+
+/* =====================================================
+   LOGIN CONTAINER
+===================================================== */
+
+.login-container {
+
+  width: 100%;
+
+  max-width: 980px;
+
+  margin: 0 auto;
+
+  min-height: 100vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 30px 20px;
+
+  box-sizing: border-box;
+
+}
+
+
+/* =====================================================
+   INSTITUTION HEADER
+===================================================== */
+
+.institution-header {
+
+  width: 100%;
+
+  text-align: center;
+
+  margin-bottom: 28px;
+
+}
+
+
+.institution-logo-container {
+
+  width: 125px;
+
+  height: 125px;
+
+  margin: 0 auto 18px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+}
+
+
+.institution-logo {
+
+  width: 115px;
+
+  height: 115px;
+
+  object-fit: contain;
+
+}
+
+
+.institution-name {
+
+  margin: 0;
+
+  color: #123b82;
+
+  font-size: 30px;
+
+  font-weight: 800;
+
+  line-height: 1.25;
+
+}
+
+
+.institution-subtitle {
+
+  margin: 10px 0 0;
+
+  color: #6b7280;
+
+  font-size: 17px;
+
+}
+
+
+/* =====================================================
+   LOGIN CARD
+===================================================== */
+
+.login-card {
+
+  width: 100%;
+
+  max-width: 720px;
+
+  background: #ffffff;
+
+  border-radius: 18px;
+
+  padding: 42px 48px;
+
+  box-sizing: border-box;
+
+  box-shadow:
+    0 12px 40px rgba(15, 45, 107, 0.10);
+
+  border: 1px solid #edf0f5;
+
+}
+
+
+/* =====================================================
+   LOGIN HEADING
+===================================================== */
+
+.login-heading {
+
+  text-align: center;
+
+  margin-bottom: 30px;
+
+}
+
+
+.login-heading h2 {
+
+  margin: 0;
+
+  color: #123b82;
+
+  font-size: 34px;
+
+  font-weight: 800;
+
+}
+
+
+.login-heading p {
+
+  margin: 10px 0 0;
+
+  color: #6b7280;
+
+  font-size: 17px;
+
+}
+
+
+/* =====================================================
+   FORM GROUP
+===================================================== */
+
+.form-group {
+
+  margin-bottom: 22px;
+
+}
+
+
+.form-group label {
+
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: #263238;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+}
+
+
+/* =====================================================
+   INPUT WRAPPER
+===================================================== */
+
+.input-wrapper {
+
+  position: relative;
+
+  width: 100%;
+
+}
+
+
+.input-wrapper input {
+
+  width: 100%;
+
+  height: 58px;
+
+  box-sizing: border-box;
+
+  border: 1.5px solid #d6dbe3;
+
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  padding:
+    0 70px 0 48px;
+
+  font-size: 17px;
+
+  color: #1f2937;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+
+}
+
+
+.input-wrapper input:focus {
+
+  border-color: #174ea6;
+
+  box-shadow:
+    0 0 0 3px rgba(23, 78, 166, 0.10);
+
+}
+
+
+.input-wrapper input::placeholder {
+
+  color: #8b93a3;
+
+}
+
+
+/* =====================================================
+   INPUT ICON
+===================================================== */
+
+.input-icon {
+
+  position: absolute;
+
+  left: 17px;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  font-size: 20px;
+
+  pointer-events: none;
+
+}
+
+
+/* =====================================================
+   PASSWORD TOGGLE
+===================================================== */
+
+.password-toggle {
+
+  position: absolute;
+
+  right: 12px;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  border: none;
+
+  background: transparent;
+
+  color: #174ea6;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+}
+
+
+/* =====================================================
+   LOGIN OPTIONS
+===================================================== */
+
+.login-options {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin: 5px 0 24px;
+
+}
+
+
+.remember-option {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: #374151;
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+}
+
+
+.remember-option input {
+
+  width: 18px;
+
+  height: 18px;
+
+  cursor: pointer;
+
+}
+
+
+.forgot-password {
+
+  border: none;
+
+  background: transparent;
+
+  color: #174ea6;
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+}
+
+
+.forgot-password:hover {
+
+  text-decoration: underline;
+
+}
+
+
+/* =====================================================
+   LOGIN BUTTON
+===================================================== */
+
+.login-button {
+
+  width: 100%;
+
+  min-height: 58px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: #123b82;
+
+  color: #ffffff;
+
+  font-size: 18px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.15s,
+    opacity 0.2s,
+    background 0.2s;
+
+}
+
+
+.login-button:hover {
+
+  background: #0d2f69;
+
+}
+
+
+.login-button:active {
+
+  transform: scale(0.99);
+
+}
+
+
+.login-button:disabled {
+
+  opacity: 0.65;
+
+  cursor: not-allowed;
+
+}
+
+
+/* =====================================================
+   DIVIDER
+===================================================== */
+
+.login-divider {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  margin: 28px 0;
+
+  color: #6b7280;
+
+  font-size: 15px;
+
+}
+
+
+.login-divider::before,
+.login-divider::after {
+
+  content: "";
+
+  height: 1px;
+
+  flex: 1;
+
+  background: #d8dde5;
+
+}
+
+
+/* =====================================================
+   STUDENT VERIFICATION BUTTON
+===================================================== */
+
+.student-verification-button {
+
+  width: 100%;
+
+  min-height: 72px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 14px;
+
+  border: 2px solid #123b82;
+
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  color: #123b82;
+
+  cursor: pointer;
+
+  padding: 14px 20px;
+
+  text-align: left;
+
+}
+
+
+.student-verification-button:hover {
+
+  background: #f5f8ff;
+
+}
+
+
+.verification-icon {
+
+  font-size: 25px;
+
+}
+
+
+.student-verification-button strong {
+
+  display: block;
+
+  font-size: 17px;
+
+}
+
+
+.student-verification-button small {
+
+  display: block;
+
+  margin-top: 4px;
+
+  color: #6b7280;
+
+  font-size: 14px;
+
+}
+
+
+/* =====================================================
+   MESSAGES
+===================================================== */
+
+.auth-message {
+
+  border-radius: 10px;
+
+  padding: 14px 16px;
+
+  margin-bottom: 20px;
+
+  font-size: 15px;
+
+  line-height: 1.5;
+
+}
+
+
+.error-message {
+
+  color: #991b1b;
+
+  background: #fef2f2;
+
+  border: 1px solid #fecaca;
+
+}
+
+
+.success-message {
+
+  color: #166534;
+
+  background: #f0fdf4;
+
+  border: 1px solid #bbf7d0;
+
+}
+
+
+/* =====================================================
+   HIDDEN
+===================================================== */
+
+.hidden {
+
+  display: none !important;
+
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.auth-footer {
+
+  margin-top: 28px;
+
+  text-align: center;
+
+  color: #6b7280;
+
+  font-size: 14px;
+
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.modal {
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 1000;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 20px;
+
+  background:
+    rgba(15, 23, 42, 0.55);
+
+}
+
+
+.modal-card {
+
+  position: relative;
+
+  width: 100%;
+
+  max-width: 450px;
+
+  background: #ffffff;
+
+  border-radius: 16px;
+
+  padding: 30px;
+
+  box-sizing: border-box;
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.2);
+
+}
+
+
+.modal-card h2 {
+
+  margin-top: 0;
+
+  color: #123b82;
+
+}
+
+
+.modal-card p {
+
+  color: #6b7280;
+
+  line-height: 1.5;
+
+}
+
+
+.modal-card input {
+
+  width: 100%;
+
+  height: 52px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #d6dbe3;
+
+  border-radius: 9px;
+
+  padding: 0 14px;
+
+  font-size: 16px;
+
+  outline: none;
+
+}
+
+
+.modal-close {
+
+  position: absolute;
+
+  right: 15px;
+
+  top: 12px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #6b7280;
+
+  font-size: 28px;
+
+  cursor: pointer;
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .login-container {
+
+    padding: 20px 14px;
+
+  }
+
+
+  .institution-logo-container {
+
+    width: 100px;
+
+    height: 100px;
+
+  }
+
+
+  .institution-logo {
+
+    width: 92px;
+
+    height: 92px;
+
+  }
+
+
+  .institution-name {
+
+    font-size: 23px;
+
+  }
+
+
+  .institution-subtitle {
+
+    font-size: 14px;
+
+  }
+
+
+  .login-card {
+
+    padding: 28px 20px;
+
+    border-radius: 15px;
+
+  }
+
+
+  .login-heading h2 {
+
+    font-size: 28px;
+
+  }
+
+
+  .login-heading p {
+
+    font-size: 15px;
+
+  }
+
+
+  .login-options {
+
+    align-items: flex-start;
+
+  }
+
+
+  .forgot-password {
+
+    font-size: 14px;
+
+  }
+
+}

@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="theme-color"
+    content="#0F2D6B"
+  >
+
+  <meta
+    name="description"
+    content="Verify your student details before creating or accessing your account."
+  >
+
+  <meta
+    name="apple-mobile-web-app-capable"
+    content="yes"
+  >
+
+  <meta
+    name="apple-mobile-web-app-status-bar-style"
+    content="default"
+  >
+
+  <meta
+    name="apple-mobile-web-app-title"
+    content="Online Clearance"
+  >
+
+  <title>Student Verification | Online Clearance</title>
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+
+  <style>
+
+    .verify-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+    }
+
+    .verify-header {
+      background: #0F2D6B;
+      color: #ffffff;
+      padding: 18px 15px;
+      border-bottom: 5px solid #D4AF37;
+    }
+
+    .platform-brand {
+      max-width: 950px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .platform-logo {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .platform-brand-info {
+      text-align: left;
+    }
+
+    .platform-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .platform-subtitle {
+      margin: 3px 0 0;
+      color: #D4AF37;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .verify-main {
+      flex: 1;
+      padding: 30px 15px 40px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .verify-container {
+      width: 90%;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .verify-title {
+      margin: 0;
+      text-align: center;
+      color: #0F2D6B;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .verify-description {
+      max-width: 390px;
+      margin: 7px auto 20px;
+      text-align: center;
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .verify-card {
+      width: 100%;
+      box-sizing: border-box;
+      background: #ffffff;
+      border: 1px solid #d9dee7;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow:
+        0 7px 24px rgba(15, 45, 107, 0.07);
+    }
+
+    .verify-form-group {
+      margin-bottom: 16px;
+    }
+
+    .verify-label {
+      display: block;
+      margin-bottom: 6px;
+      color: #0F2D6B;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* INSTITUTION */
+
+    .institution-picker {
+      position: relative;
+    }
+
+    .institution-selector {
+      width: 100%;
+      min-height: 48px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 9px;
+      background: #ffffff;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .institution-selector:focus {
+      outline: none;
+      border-color: #0F2D6B;
+      box-shadow:
+        0 0 0 3px rgba(15, 45, 107, 0.08);
+    }
+
+    .selected-institution-logo {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      border-radius: 6px;
+      flex-shrink: 0;
+      display: none;
+    }
+
+    .selected-institution-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .selected-institution-name {
+      display: block;
+      color: #1f2937;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .selected-institution-placeholder {
+      display: block;
+      color: #9ca3af;
+      font-size: 13px;
+    }
+
+    .selector-arrow {
+      color: #0F2D6B;
+      font-size: 15px;
+      flex-shrink: 0;
+      transition: transform .2s;
+    }
+
+    .institution-picker.open .selector-arrow {
+      transform: rotate(180deg);
+    }
+
+    /* DROPDOWN */
+
+    .institution-dropdown {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 5px);
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.12);
+      z-index: 500;
+      display: none;
+      overflow: hidden;
+    }
+
+    .institution-picker.open
+    .institution-dropdown {
+      display: block;
+    }
+
+    .institution-search-wrapper {
+      position: relative;
+      padding: 9px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .institution-search {
+      width: 100%;
+      height: 40px;
+      box-sizing: border-box;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 0 10px 0 34px;
+      background: #ffffff;
+      color: #1f2937;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .institution-search:focus {
+      border-color: #0F2D6B;
+      box-shadow:
+        0 0 0 2px rgba(15, 45, 107, 0.07);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 19px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .institution-list {
+      max-height: 230px;
+      overflow-y: auto;
+      padding: 5px;
+    }
+
+    .institution-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .institution-option:hover {
+      background: #f1f5f9;
+    }
+
+    .institution-option-logo {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .institution-option-details {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .institution-option-name {
+      color: #1f2937;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .institution-option-type {
+      margin-top: 2px;
+      color: #64748b;
+      font-size: 10px;
+      text-transform: capitalize;
+    }
+
+    .no-institution {
+      padding: 20px 10px;
+      text-align: center;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    /* INPUT */
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #0F2D6B;
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .verify-input {
+      width: 100%;
+      height: 48px;
+      box-sizing: border-box;
+      border: 1px solid #d1d5db;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #1f2937;
+      font-size: 13px;
+      padding: 0 12px 0 38px;
+      outline: none;
+      transition:
+        border-color .2s,
+        box-shadow .2s;
+    }
+
+    .verify-input:focus {
+      border-color: #0F2D6B;
+      box-shadow:
+        0 0 0 3px rgba(15, 45, 107, 0.08);
+    }
+
+    .verify-input::placeholder {
+      color: #9ca3af;
+    }
+
+    .field-example {
+      display: block;
+      margin-top: 5px;
+      color: #94a3b8;
+      font-size: 10px;
+    }
+
+    /* BUTTON */
+
+    .verify-button {
+      width: 100%;
+      height: 48px;
+      margin-top: 4px;
+      border: none;
+      border-radius: 9px;
+      background: #D4AF37;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition:
+        opacity .2s,
+        transform .15s,
+        box-shadow .2s;
+    }
+
+    .verify-button:hover {
+      box-shadow:
+        0 5px 15px rgba(212, 175, 55, 0.22);
+    }
+
+    .verify-button:active {
+      transform: scale(.99);
+    }
+
+    .verify-button:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* MESSAGE */
+
+    .verify-message {
+      display: none;
+      padding: 10px 12px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .verify-message.error {
+      display: block;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: #9f1239;
+    }
+
+    .verify-message.success {
+      display: block;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+
+    /* SUCCESS */
+
+    .success-card {
+      display: none;
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 58px;
+      height: 58px;
+      margin: 2px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 27px;
+    }
+
+    .success-card h3 {
+      margin: 0 0 7px;
+      color: #0F2D6B;
+      font-size: 20px;
+    }
+
+    .success-card p {
+      margin: 0 auto 15px;
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .verified-student-box {
+      margin-bottom: 15px;
+      padding: 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      background: #f8fafc;
+      text-align: left;
+    }
+
+    .verified-student-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      font-size: 12px;
+    }
+
+    .verified-student-row:not(:last-child) {
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .verified-label {
+      color: #64748b;
+    }
+
+    .verified-value {
+      color: #1f2937;
+      font-weight: 700;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .account-button {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 9px;
+      background: #0F2D6B;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .verify-again-button {
+      width: 100%;
+      height: 42px;
+      margin-top: 9px;
+      border: 1px solid #0F2D6B;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #0F2D6B;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* WHY VERIFY */
+
+    .why-verify {
+      margin-top: 14px;
+      padding: 11px 12px;
+      border-radius: 9px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+    }
+
+    .why-verify h4 {
+      margin: 0 0 4px;
+      color: #0F2D6B;
+      font-size: 12px;
+    }
+
+    .why-verify p {
+      margin: 0;
+      color: #374151;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    /* FOOTER */
+
+    .verify-footer {
+      background: #0F2D6B;
+      border-top: 5px solid #D4AF37;
+      color: #ffffff;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .verify-footer p {
+      margin: 2px 0;
+      font-size: 10px;
+    }
+
+    .footer-gold {
+      color: #D4AF37;
+    }
+
+    /* SPINNER */
+
+    .loading-spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255,255,255,.4);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 6px;
+      animation: spin .7s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .verify-header {
+        padding: 14px 12px;
+      }
+
+      .platform-logo {
+        width: 45px;
+        height: 45px;
+      }
+
+      .platform-name {
+        font-size: 15px;
+      }
+
+      .platform-subtitle {
+        font-size: 10px;
+      }
+
+      .verify-main {
+        padding: 25px 10px 32px;
+      }
+
+      .verify-container {
+        max-width: 390px;
+      }
+
+      .verify-title {
+        font-size: 21px;
+      }
+
+      .verify-description {
+        font-size: 11px;
+        margin-bottom: 17px;
+      }
+
+      .verify-card {
+        padding: 17px 15px;
+      }
+    }
+
+    @media (max-width: 360px) {
+
+      .platform-name {
+        font-size: 14px;
+      }
+
+      .verify-card {
+        padding: 15px 13px;
+      }
+
+      .verify-input,
+      .institution-selector,
+      .verify-button {
+        height: 45px;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="verify-page">
+
+  <!-- HEADER -->
+
+  <header class="verify-header">
+
+    <div class="platform-brand">
+
+      <img
+        src="logo.png"
+        alt="Platform Logo"
+        class="platform-logo"
+        id="platformLogo"
+        onerror="this.style.display='none';"
+      >
+
+      <div class="platform-brand-info">
+
+        <h1 class="platform-name">
+          Online Clearance Management System
+        </h1>
+
+        <p class="platform-subtitle">
+          Student Verification Portal
+        </p>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- MAIN -->
+
+  <main class="verify-main">
+
+    <div class="verify-container">
+
+      <h2 class="verify-title">
+        Verify Your Details
+      </h2>
+
+      <p class="verify-description">
+        Select your institution and enter your JAMB number
+        and date of birth to verify your student record.
+      </p>
+
+      <div class="verify-card">
+
+        <!-- ERROR -->
+
+        <div
+          id="errorMessage"
+          class="verify-message"
+          role="alert"
+        ></div>
+
+        <!-- VERIFICATION FORM -->
+
+        <form id="verifyForm">
+
+          <!-- INSTITUTION -->
+
+          <div class="verify-form-group">
+
+            <label
+              class="verify-label"
+              for="institutionSelector"
+            >
+              Institution
+            </label>
+
+            <div
+              class="institution-picker"
+              id="institutionPicker"
+            >
+
+              <button
+                type="button"
+                class="institution-selector"
+                id="institutionSelector"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+
+                <img
+                  id="selectedInstitutionLogo"
+                  class="selected-institution-logo"
+                  alt=""
+                >
+
+                <div class="selected-institution-info">
+
+                  <span
+                    id="selectedInstitutionName"
+                    class="selected-institution-placeholder"
+                  >
+                    Select your institution
+                  </span>
+
+                </div>
+
+                <span
+                  class="selector-arrow"
+                  aria-hidden="true"
+                >
+                  ▼
+                </span>
+
+              </button>
+
+              <div
+                class="institution-dropdown"
+                id="institutionDropdown"
+              >
+
+                <div class="institution-search-wrapper">
+
+                  <span
+                    class="search-icon"
+                    aria-hidden="true"
+                  >
+                    🔍
+                  </span>
+
+                  <input
+                    type="search"
+                    id="institutionSearch"
+                    class="institution-search"
+                    placeholder="Search institution..."
+                    autocomplete="off"
+                    aria-label="Search institution"
+                  >
+
+                </div>
+
+                <div
+                  id="institutionList"
+                  class="institution-list"
+                  role="listbox"
+                >
+
+                  <div class="no-institution">
+                    Loading institutions...
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <small class="field-example">
+              Search by institution name or short name.
+            </small>
+
+          </div>
+
+          <!-- JAMB -->
+
+          <div class="verify-form-group">
+
+            <label
+              class="verify-label"
+              for="jambNumber"
+            >
+              JAMB Registration Number
+            </label>
+
+            <div class="input-wrapper">
+
+              <span
+                class="input-icon"
+                aria-hidden="true"
+              >
+                👤
+              </span>
+
+              <input
+                type="text"
+                id="jambNumber"
+                class="verify-input"
+                placeholder="Enter your JAMB number"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                maxlength="30"
+                required
+              >
+
+            </div>
+
+            <small class="field-example">
+              Example: 12345678AB
+            </small>
+
+          </div>
+
+          <!-- DATE OF BIRTH -->
+
+          <div class="verify-form-group">
+
+            <label
+              class="verify-label"
+              for="dateOfBirth"
+            >
+              Date of Birth
+            </label>
+
+            <div class="input-wrapper">
+
+              <span
+                class="input-icon"
+                aria-hidden="true"
+              >
+                📅
+              </span>
+
+              <input
+                type="date"
+                id="dateOfBirth"
+                class="verify-input"
+                autocomplete="bday"
+                required
+              >
+
+            </div>
+
+            <small class="field-example">
+              Enter the date of birth used in your student record.
+            </small>
+
+          </div>
+
+          <!-- VERIFY -->
+
+          <button
+            type="submit"
+            id="verifyButton"
+            class="verify-button"
+          >
+            🛡️&nbsp; Verify Student
+          </button>
+
+        </form>
+
+
+        <!-- =================================================
+             LOGIN LINK
+
+             Wannan yana bayyana ne kawai a verification screen.
+
+             Bayan verification successful:
+             JavaScript zai ɓoye wannan section.
+
+             Bayan "Verify Again":
+             JavaScript zai dawo da shi.
+             ================================================= -->
+
+        <p
+          id="loginLinkSection"
+          style="
+            color: gray;
+            text-align: center;
+            font-size: 14px;
+            padding-top: 15px;
+          "
+        >
+
+          Already have an account?
+
+          <a
+            href="login.html"
+            style="
+              font-size: 15px;
+              color: navy;
+              font-weight: bold;
+              text-decoration: none;
+            "
+          >
+            Login
+          </a>
+
+        </p>
+
+
+        <!-- SUCCESS CARD -->
+
+        <div
+          id="successCard"
+          class="success-card"
+        >
+
+          <div class="success-icon">
+            ✓
+          </div>
+
+          <h3 id="successTitle">
+            Verification Successful
+          </h3>
+
+          <p id="successDescription">
+            Your student record has been verified successfully.
+          </p>
+
+          <div class="verified-student-box">
+
+            <!-- INSTITUTION -->
+
+            <div class="verified-student-row">
+
+              <span class="verified-label">
+                Institution
+              </span>
+
+              <span
+                id="verifiedInstitution"
+                class="verified-value"
+              ></span>
+
+            </div>
+
+            <!-- FULL NAME -->
+
+            <div class="verified-student-row">
+
+              <span class="verified-label">
+                Full Name
+              </span>
+
+              <span
+                id="verifiedStudentName"
+                class="verified-value"
+              ></span>
+
+            </div>
+
+            <!-- MATRIC NUMBER -->
+
+            <div class="verified-student-row">
+
+              <span class="verified-label">
+                Matric / Registration No.
+              </span>
+
+              <span
+                id="verifiedMatric"
+                class="verified-value"
+              ></span>
+
+            </div>
+
+          </div>
+
+          <!-- ACCOUNT ACTION -->
+
+          <button
+            type="button"
+            id="accountCreationButton"
+            class="account-button"
+          >
+            Go to Account Creation
+          </button>
+
+              <!-- VERIFY AGAIN -->
+
+    <button
+      type="button"
+      id="verifyAgainButton"
+      class="verify-again-button"
+    >
+      🔄 Verify Again
+    </button>
+
+  </div>
+
+
+  <!-- WHY VERIFY -->
+
+  <div class="why-verify">
+
+    <h4>
+      Why do I need to verify?
+    </h4>
+
+    <p>
+      Student verification ensures that only students
+      whose records have been registered by their
+      institution can create or access an account.
+      If your record cannot be found, please contact
+      your institution's administrator.
+    </p>
+
+  </div>
+
+  </div>
+
+  </div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="verify-footer">
+
+  <p>
+    © <span id="currentYear"></span> Online Clearance Management System
+  </p>
+
+  <p class="footer-gold">
+    Secure Digital Student Services
+  </p>
+
+</footer>
+
+</div>
+
+
+<script
+  type="module"
+  src="verify-student.js"
+></script>
+
+</body>
+
+</html>

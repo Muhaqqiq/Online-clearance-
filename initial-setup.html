@@ -1,0 +1,1116 @@
+<!DOCTYPE html><html lang="en">
+    
+    <head>  
+        <meta charset="UTF-8"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+
+«»
+
+<meta
+name="theme-color"
+content="#0F2D6B"
+
+«»
+
+<meta
+name="description"
+content="Initial setup for the Online Clearance Management System"
+
+«»
+
+  <title></title>  <link
+    rel="stylesheet"
+    href="style.css"
+  >  <style>
+
+    /* =====================================================
+       SETUP PAGE
+    ====================================================== */
+
+    .setup-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+
+    /* =====================================================
+       HEADER
+    ====================================================== */
+
+    .setup-header {
+      background: var(--primary);
+      color: var(--white);
+      padding: 16px 25px;
+    }
+
+
+    .setup-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+
+    .setup-brand img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      flex-shrink: 0;
+      border-radius: 8px;
+    }
+
+
+    .setup-brand h1 {
+      font-size: 19px;
+      margin: 0;
+    }
+
+
+    .setup-brand p {
+      color: var(--secondary-light);
+      font-size: 13px;
+      margin: 4px 0 0;
+    }
+
+
+    /* =====================================================
+       MAIN
+    ====================================================== */
+
+    .setup-main {
+      flex: 1;
+      padding: 40px 15px;
+    }
+
+
+    .setup-container {
+      width: 100%;
+      max-width: 650px;
+      margin: auto;
+    }
+
+
+    .setup-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 32px;
+    }
+
+
+    .setup-title {
+      text-align: center;
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 27px;
+    }
+
+
+    .setup-subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 30px;
+      line-height: 1.6;
+    }
+
+
+    /* =====================================================
+       SECTIONS
+    ====================================================== */
+
+    .setup-section {
+      margin-top: 28px;
+      padding-top: 25px;
+      border-top: 1px solid var(--border);
+    }
+
+
+    .setup-section:first-of-type {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+
+    .setup-section-title {
+      color: var(--primary);
+      font-size: 17px;
+      margin: 0 0 17px;
+    }
+
+
+    /* =====================================================
+       FORM
+    ====================================================== */
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 600;
+    }
+
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+
+    .field-help {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+
+    /* =====================================================
+       PASSWORD
+    ====================================================== */
+
+    .password-wrapper {
+      position: relative;
+    }
+
+
+    .password-wrapper input {
+      padding-right: 75px;
+    }
+
+
+    .password-toggle {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--primary-light);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+
+    .password-toggle:hover {
+      opacity: 0.8;
+    }
+
+
+    .password-toggle:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      border-radius: 5px;
+    }
+
+
+    /* =====================================================
+       LOGO UPLOAD
+    ====================================================== */
+
+    .logo-upload {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      text-align: center;
+      background: #fafcff;
+      transition: border-color 0.2s ease,
+                  background 0.2s ease;
+    }
+
+
+    .logo-upload:focus-within {
+      border-color: var(--primary);
+      background: #f7faff;
+    }
+
+
+    .logo-preview {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      margin: 0 auto 15px;
+      display: none;
+      border-radius: 10px;
+    }
+
+
+    .logo-upload input[type="file"] {
+      max-width: 100%;
+      display: block;
+      margin: auto;
+    }
+
+
+    /* =====================================================
+       COLORS
+    ====================================================== */
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+
+    .color-input-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+
+    .color-input-wrapper input[type="color"] {
+      width: 55px;
+      height: 45px;
+      padding: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+
+    .color-value {
+      font-size: 13px;
+      font-family: monospace;
+      font-weight: 600;
+    }
+
+
+    /* =====================================================
+       TERMS
+    ====================================================== */
+
+    .terms-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 22px 0;
+    }
+
+
+    .terms-box input {
+      width: 17px;
+      height: 17px;
+      min-height: 17px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+
+    .terms-box label {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+
+    .terms-box a {
+      font-weight: 700;
+    }
+
+
+    /* =====================================================
+       MESSAGES
+    ====================================================== */
+
+    .message {
+      margin-bottom: 18px;
+      border-radius: 9px;
+      padding: 12px 14px;
+      line-height: 1.5;
+    }
+
+
+    .message.hidden {
+      display: none;
+    }
+
+
+    /* =====================================================
+       SECURITY NOTE
+    ====================================================== */
+
+    .setup-note {
+      background: #f8fafc;
+      border-radius: 9px;
+      padding: 14px;
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+
+    .setup-note strong {
+      color: var(--primary);
+    }
+
+
+    /* =====================================================
+       MODAL
+    ====================================================== */
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+
+    .modal.hidden {
+      display: none;
+    }
+
+
+    .modal-box {
+      width: 100%;
+      max-width: 600px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 28px;
+      box-sizing: border-box;
+    }
+
+
+    .modal-box h2 {
+      color: var(--primary);
+      margin: 0 0 15px;
+    }
+
+
+    .modal-box p,
+    .modal-box li {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+
+    .modal-actions button {
+      width: auto;
+      min-width: 120px;
+    }
+
+
+    /* =====================================================
+       RESPONSIVE
+    ====================================================== */
+
+    @media (max-width: 600px) {
+
+      .setup-card {
+        padding: 23px 18px;
+      }
+
+
+      .setup-title {
+        font-size: 23px;
+      }
+
+
+      .color-grid {
+        grid-template-columns: 1fr;
+      }
+
+
+      .setup-brand h1 {
+        font-size: 15px;
+      }
+
+
+      .setup-brand p {
+        font-size: 12px;
+      }
+
+
+      .setup-main {
+        padding: 25px 10px;
+      }
+
+
+      .modal {
+        padding: 12px;
+      }
+
+
+      .modal-box {
+        padding: 22px 18px;
+      }
+
+
+      .modal-actions {
+        flex-direction: column-reverse;
+      }
+
+
+      .modal-actions button {
+        width: 100%;
+      }
+
+    }
+
+
+    /* =====================================================
+       ACCESSIBILITY
+    ====================================================== */
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+  </style>
+  </head>
+  
+  <body>
+      <div class="setup-page">  <!-- =====================================================
+       HEADER
+  ====================================================== --> 
+   <header class="setup-header">
+       <div class="setup-brand">
+
+  <img
+    src="logo.png"
+    alt="Online Clearance Management System logo"
+    onerror="this.style.display='none';"
+  >
+
+  <div>
+
+    <h1>
+      Online Clearance Management System
+    </h1>
+
+    <p>
+      Institution Setup
+    </p>
+
+  </div>
+
+</div>
+
+  </header>  <div class="gold-line"></div>  <!-- =====================================================
+       MAIN
+  ====================================================== -->  <main class="setup-main"><div class="setup-container">
+
+  <div class="setup-card">
+
+
+    <h2 class="setup-title">
+      Register Institution
+    </h2>
+
+
+    <p class="setup-subtitle">
+      Register your institution and create the first
+      Full-Control Super Admin account for the institution.
+    </p>
+
+
+    <!-- =================================================
+         SETUP FORM
+    ================================================== -->
+
+    <form
+      id="setupForm"
+      novalidate
+    >
+
+
+      <!-- ===============================================
+           INSTITUTION INFORMATION
+      ================================================ -->
+
+      <div class="setup-section">
+
+        <h3 class="setup-section-title">
+          Institution Information
+        </h3>
+
+
+        <!-- INSTITUTION NAME -->
+
+        <div class="form-group">
+
+          <label for="institutionName">
+            Institution Name
+          </label>
+
+          <input
+            type="text"
+            id="institutionName"
+            name="institutionName"
+            placeholder="e.g. Taraba State University"
+            autocomplete="organization"
+            maxlength="150"
+            required
+          >
+
+        </div>
+
+
+        <!-- SHORT NAME -->
+
+        <div class="form-group">
+
+          <label for="institutionShortName">
+            Institution Short Name
+          </label>
+
+          <input
+            type="text"
+            id="institutionShortName"
+            name="institutionShortName"
+            placeholder="e.g. TSU"
+            maxlength="20"
+            autocomplete="off"
+            required
+          >
+
+          <small class="field-help">
+            This will be used where a short institution
+            name is required.
+          </small>
+
+        </div>
+
+
+        <!-- INSTITUTION TYPE -->
+
+        <div class="form-group">
+
+          <label for="institutionType">
+            Institution Type
+          </label>
+
+          <select
+            id="institutionType"
+            name="institutionType"
+            required
+          >
+
+            <option value="">
+              Select institution type
+            </option>
+
+            <option value="university">
+              University
+            </option>
+
+            <option value="polytechnic">
+              Polytechnic
+            </option>
+
+            <option value="college">
+              College
+            </option>
+
+            <option value="other">
+              Other
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- =============================================
+             LOGO
+        ============================================== -->
+
+        <div class="form-group">
+
+          <label for="institutionLogo">
+            Institution Logo
+          </label>
+
+
+          <div class="logo-upload">
+
+            <img
+              id="logoPreview"
+              class="logo-preview"
+              alt="Selected institution logo preview"
+            >
+
+
+            <input
+              type="file"
+              id="institutionLogo"
+              name="institutionLogo"
+              accept="image/png,image/jpeg,image/webp"
+              required
+            >
+
+
+            <small class="field-help">
+              PNG, JPG or WebP. Maximum original file size:
+              2 MB.
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <!-- =============================================
+             BRANDING COLORS
+        ============================================== -->
+
+        <div class="form-group">
+
+          <label>
+            Institution Branding Colors
+          </label>
+
+
+          <div class="color-grid">
+
+
+            <!-- PRIMARY COLOR -->
+
+            <div>
+
+              <label
+                for="primaryColor"
+                style="font-size:12px;"
+              >
+                Primary Color
+              </label>
+
+
+              <div class="color-input-wrapper">
+
+                <input
+                  type="color"
+                  id="primaryColor"
+                  name="primaryColor"
+                  value="#0F2D6B"
+                  aria-label="Primary branding color"
+                >
+
+
+                <span
+                  id="primaryColorValue"
+                  class="color-value"
+                >
+                  #0F2D6B
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <!-- SECONDARY COLOR -->
+
+            <div>
+
+              <label
+                for="secondaryColor"
+                style="font-size:12px;"
+              >
+                Secondary Color
+              </label>
+
+
+              <div class="color-input-wrapper">
+
+                <input
+                  type="color"
+                  id="secondaryColor"
+                  name="secondaryColor"
+                  value="#D4AF37"
+                  aria-label="Secondary branding color"
+                >
+
+
+                <span
+                  id="secondaryColorValue"
+                  class="color-value"
+                >
+                  #D4AF37
+                </span>
+
+              </div>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ===============================================
+           SUPER ADMIN
+      ================================================ -->
+
+      <div class="setup-section">
+
+        <h3 class="setup-section-title">
+          First Super Admin Account
+        </h3>
+
+
+        <!-- FULL NAME -->
+
+        <div class="form-group">
+
+          <label for="fullName">
+            Full Name
+          </label>
+
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            placeholder="Enter full name"
+            autocomplete="name"
+            maxlength="100"
+            required
+          >
+
+        </div>
+
+
+        <!-- EMAIL -->
+
+        <div class="form-group">
+
+          <label for="email">
+            Email Address
+          </label>
+
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter admin email"
+            autocomplete="email"
+            maxlength="150"
+            required
+          >
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="form-group">
+
+          <label for="password">
+            Password
+          </label>
+
+
+          <div class="password-wrapper">
+
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Create a password"
+              autocomplete="new-password"
+              minlength="8"
+              maxlength="128"
+              required
+            >
+
+
+            <button
+              type="button"
+              class="password-toggle"
+              id="togglePassword"
+              aria-label="Show password"
+            >
+              Show
+            </button>
+
+          </div>
+
+
+          <small class="field-help">
+            Password must contain at least 8 characters.
+          </small>
+
+        </div>
+
+
+        <!-- CONFIRM PASSWORD -->
+
+        <div class="form-group">
+
+          <label for="confirmPassword">
+            Confirm Password
+          </label>
+
+
+          <div class="password-wrapper">
+
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Confirm password"
+              autocomplete="new-password"
+              minlength="8"
+              maxlength="128"
+              required
+            >
+
+
+            <button
+              type="button"
+              class="password-toggle"
+              id="toggleConfirmPassword"
+              aria-label="Show confirmation password"
+            >
+              Show
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- =============================================
+             TERMS
+        ============================================== -->
+
+        <div class="terms-box">
+
+          <input
+            type="checkbox"
+            id="agreeTerms"
+            name="agreeTerms"
+            required
+          >
+
+
+          <label for="agreeTerms">
+
+            I agree to the system
+
+            <a
+              href="#"
+              id="termsLink"
+            >
+              Terms and Conditions
+            </a>.
+
+          </label>
+
+        </div>
+
+
+        <!-- =============================================
+             MESSAGES
+        ============================================== -->
+
+        <div
+          id="errorMessage"
+          class="message error-message hidden"
+          role="alert"
+          aria-live="assertive"
+        ></div>
+
+
+        <div
+          id="successMessage"
+          class="message success-message hidden"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+
+        <!-- =============================================
+             SUBMIT
+        ============================================== -->
+
+        <button
+          type="submit"
+          id="createSetupBtn"
+          class="primary-btn"
+        >
+          Initialize System
+        </button>
+
+      </div>
+
+
+    </form>
+
+
+    <!-- =================================================
+         SECURITY NOTE
+    ================================================== -->
+
+    <div class="setup-note">
+
+      <strong>Security Notice:</strong>
+
+      The first account created for this institution
+      will receive Full-Control Super Admin privileges.
+      This account will manage the institution's officers,
+      students, clearance settings and other administrative
+      functions according to the system permission structure.
+
+      <br><br>
+
+      Each institution operates within its own
+      institution account and data environment.
+
+    </div>
+
+
+  </div>
+
+</div>
+
+  </main>  <!-- =====================================================
+       FOOTER
+  ====================================================== -->  <footer class="main-footer"><p>
+  Online Clearance Management System
+</p>
+
+<p class="gold-text">
+  Secure Digital Clearance for Graduating Students
+</p>
+
+  </footer></div><!-- =====================================================
+     TERMS MODAL
+====================================================== --><div
+  id="termsModal"
+  class="modal hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="termsTitle"
+>  <div class="modal-box"><h2 id="termsTitle">
+  Terms and Conditions
+</h2>
+
+
+<p>
+      By initializing this system, you confirm that you
+      are authorized to register the institution and create
+      the first Super Admin account for the institution.
+    </p>
+
+
+    <ul>
+
+      <li>
+        The information provided during setup must be
+        accurate.
+      </li>
+
+
+      <li>
+        The first Super Admin account receives Full-Control
+        administrative privileges within the institution.
+      </li>
+
+
+      <li>
+        Administrative credentials must be kept secure.
+      </li>
+
+
+      <li>
+        Only authorized personnel should use the system.
+      </li>
+
+
+      <li>
+        Institution branding information should belong
+        to or be authorized by the institution.
+      </li>
+
+
+      <li>
+        Institution data and administrative operations
+        must only be used for legitimate institutional
+        purposes.
+      </li>
+
+
+    </ul>
+
+
+    <div class="modal-actions">
+
+      <button
+        type="button"
+        id="closeTerms"
+        class="secondary-btn"
+      >
+        Close
+      </button>
+
+
+      <button
+        type="button"
+        id="acceptTerms"
+        class="primary-btn"
+      >
+        I Agree
+      </button>
+
+    </div>
+
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script
+  type="module"
+  src="institution.js"
+></script>
+
+
+</body>
+</html>

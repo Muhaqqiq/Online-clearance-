@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="theme-color"
+    content="#0F2D6B"
+  >
+
+  <meta
+    name="description"
+    content="Student Dashboard - Online Clearance Management System"
+  >
+
+  <title>Student Dashboard</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Student Dashboard CSS -->
+  <link
+    rel="stylesheet"
+    href="student-dashboard.css"
+  >
+</head>
+
+<body>
+
+  <!--
+  ============================================================
+  STUDENT DASHBOARD APPLICATION
+  ============================================================
+-->
+
+<div
+  class="student-dashboard"
+  id="studentDashboard"
+>
+
+  <!-- Mobile Sidebar Overlay -->
+  <div
+    class="sidebar-overlay"
+    id="sidebarOverlay"
+  ></div>
+
+
+  <!--
+    ==========================================================
+    SIDEBAR
+    ==========================================================
+  -->
+
+  <aside
+    class="student-sidebar"
+    id="studentSidebar"
+  >
+
+    <!-- Institution Branding -->
+    <div class="sidebar-header">
+
+      <div class="institution-logo-wrapper">
+
+        <img
+          src=""
+          alt="Institution Logo"
+          id="institutionLogo"
+          class="institution-logo"
+        >
+
+        <div
+          class="institution-logo-placeholder"
+          id="institutionLogoPlaceholder"
+        >
+          I
+        </div>
+
+      </div>
+
+      <div class="institution-details">
+
+        <h2 id="institutionName">
+          Institution
+        </h2>
+
+        <span id="institutionShortName">
+          Student Portal
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- Sidebar Navigation -->
+    <nav
+      class="sidebar-navigation"
+      aria-label="Student Dashboard Navigation"
+    >
+
+      <div class="navigation-section">
+
+        <p class="navigation-title">
+          STUDENT PORTAL
+        </p>
+
+
+     <!-- Dashboard -->
+<button
+  type="button"
+  class="nav-item active"
+  data-page="dashboard"
+  data-section="dashboard"
+  id="dashboardNav"
+>
+  <span class="nav-icon">🏠</span>
+  <span class="nav-text">Dashboard</span>
+</button>
+
+<!-- My Profile -->
+<button
+  type="button"
+  class="nav-item"
+  data-page="profile"
+  data-section="profile"
+  id="profileNav"
+>
+  <span class="nav-icon">👤</span>
+  <span class="nav-text">My Profile</span>
+</button>
+
+<!-- My Clearance -->
+<button
+  type="button"
+  class="nav-item"
+  data-page="clearance"
+  data-section="clearance"
+  id="clearanceNav"
+>
+  <span class="nav-icon">📋</span>
+  <span class="nav-text">My Clearance</span>
+</button>
+
+<!-- My Documents -->
+<button
+  type="button"
+  class="nav-item"
+  data-page="documents"
+  data-section="documents"
+  id="documentsNav"
+>
+  <span class="nav-icon">📄</span>
+  <span class="nav-text">My Documents</span>
+</button>
+
+<!-- Notifications -->
+<button
+  type="button"
+  class="nav-item"
+  data-page="notifications"
+  data-section="notifications"
+  id="notificationsNav"
+>
+  <span class="nav-icon notification-nav-icon">🔔</span>
+
+  <span class="nav-text">
+    Notifications
+  </span>
+
+  <span
+    class="nav-badge hidden"
+    id="notificationNavBadge"
+  >
+    0
+  </span>
+</button>
+
+<!-- Announcements -->
+<button
+  type="button"
+  class="nav-item"
+  data-page="announcements"
+  data-section="announcements"
+  id="announcementsNav"
+>
+  <span class="nav-icon">📢</span>
+  <span class="nav-text">Announcements</span>
+</button>
+
+<!-- Clearance History -->
+<button
+  type="button"
+  class="nav-item"
+  data-page="history"
+  data-section="history"
+  id="historyNav"
+>
+  <span class="nav-icon">🕘</span>
+  <span class="nav-text">Clearance History</span>
+</button>
+
+<!-- Help & Support -->
+<button
+  type="button"
+  class="nav-item"
+  data-page="help"
+  data-section="help"
+  id="helpNav"
+>
+  <span class="nav-icon">❓</span>
+  <span class="nav-text">Help & Support</span>
+</button>
+
+<!-- Account Settings -->
+<button
+  type="button"
+  class="nav-item"
+  data-page="settings"
+  data-section="settings"
+  id="settingsNav"
+>
+  <span class="nav-icon">⚙️</span>
+  <span class="nav-text">Account Settings</span>
+</button>
+
+
+    <!-- Sidebar Student Profile -->
+    <div class="sidebar-footer">
+
+      <div class="sidebar-student-mini-profile">
+
+        <div
+          class="student-avatar"
+          id="sidebarStudentAvatar"
+        >
+          S
+        </div>
+
+        <div class="sidebar-student-info">
+
+          <strong id="sidebarStudentName">
+            Student
+          </strong>
+
+          <span id="sidebarStudentMatric">
+            Matric Number
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Logout -->
+      <button
+        type="button"
+        class="logout-button"
+        id="logoutButton"
+      >
+        <span class="nav-icon">🚪</span>
+
+        <span>
+          Logout
+        </span>
+      </button>
+
+    </div>
+
+  </aside>  
+
+
+    <!--
+      ==========================================================
+      MAIN AREA
+      ==========================================================
+    -->
+
+    <main class="student-main">
+
+      <!-- Top Header -->
+      <header class="student-header">
+
+        <div class="header-left">
+
+          <!-- Mobile Menu -->
+          <button
+            type="button"
+            class="mobile-menu-button"
+            id="mobileMenuButton"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+
+
+          <div class="page-heading">
+
+            <h1 id="pageTitle">
+              Dashboard
+            </h1>
+
+            <p id="pageSubtitle">
+              Welcome to your student portal.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="header-right">
+
+          <!-- Notifications -->
+          <button
+            type="button"
+            class="header-icon-button"
+            id="headerNotificationButton"
+            aria-label="Notifications"
+          >
+
+            <span>🔔</span>
+
+            <span
+              class="header-notification-badge hidden"
+              id="headerNotificationBadge"
+            >
+              0
+            </span>
+
+          </button>
+
+
+          <!-- Student Header Profile -->
+          <div
+            class="header-student-profile"
+            id="headerStudentProfile"
+          >
+
+            <div
+              class="student-avatar header-avatar"
+              id="headerStudentAvatar"
+            >
+              S
+            </div>
+
+            <div class="header-student-info">
+
+              <strong id="headerStudentName">
+                Student
+              </strong>
+
+              <span id="headerStudentMatric">
+                Matric Number
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </header>
+
+
+      <!-- Main Dashboard Content -->
+      <div class="dashboard-content">
+
+        <!-- Global Loading -->
+        <div
+          class="dashboard-loading"
+          id="dashboardLoading"
+        >
+
+          <div class="loading-spinner"></div>
+
+          <p>
+            Loading your dashboard...
+          </p>
+
+        </div>
+
+
+        <!--
+          ======================================================
+          DASHBOARD SECTION
+          ======================================================
+        -->
+
+        <section
+          class="dashboard-section active"
+          id="section-dashboard"
+          data-section-content="dashboard"
+        >
+
+          <!-- Welcome Card -->
+          <div class="welcome-card">
+
+            <div class="welcome-content">
+
+              <p class="welcome-label">
+                Welcome back
+              </p>
+
+              <h2 id="welcomeStudentName"
+                  class="welcome-student-name">
+                Student
+              </h2>
+
+              <p>
+                Manage your clearance, documents and student
+                information from this portal.
+              </p>
+
+            </div>
+
+
+            <div class="welcome-student-avatar">
+
+              <div
+                class="large-student-avatar"
+                id="welcomeStudentAvatar"
+              >
+                S
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- Student Information -->
+          <div class="student-summary-card">
+
+            <div class="card-header">
+
+              <div>
+
+                <h3>
+                  Student Information
+                </h3>
+
+                <p>
+                  Your verified academic information.
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <div class="student-summary-grid">
+
+              <div class="summary-item">
+
+                <span class="summary-label">
+                  Matriculation Number
+                </span>
+
+                <strong id="summaryMatricNumber">
+                  —
+                </strong>
+
+              </div>
+
+
+              <div class="summary-item">
+
+                <span class="summary-label">
+                  JAMB Registration Number
+                </span>
+
+                <strong id="summaryJambNumber">
+                  —
+                </strong>
+
+              </div>
+
+
+              <div class="summary-item">
+
+                <span class="summary-label">
+                  Faculty
+                </span>
+
+                <strong id="summaryFaculty">
+                  —
+                </strong>
+
+              </div>
+
+
+              <div class="summary-item">
+
+                <span class="summary-label">
+                  Department
+                </span>
+
+                <strong id="summaryDepartment">
+                  —
+                </strong>
+
+              </div>
+
+
+              <div class="summary-item">
+
+                <span class="summary-label">
+                  Programme
+                </span>
+
+                <strong id="summaryProgramme">
+                  —
+                </strong>
+
+              </div>
+
+
+              <div class="summary-item">
+
+                <span class="summary-label">
+                  Current Level
+                </span>
+
+                <strong id="summaryLevel">
+                  —
+                </strong>
+
+              </div>
+
+
+              <div class="summary-item">
+
+                <span class="summary-label">
+                  Academic Session
+                </span>
+
+                <strong id="summaryAcademicSession">
+                  —
+                </strong>
+
+              </div>
+
+
+              <div class="summary-item">
+
+                <span class="summary-label">
+                  Student Status
+                </span>
+
+                <strong
+                  class="status-badge"
+                  id="summaryStudentStatus"
+                >
+                  —
+                </strong>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- Statistics -->
+          <div class="statistics-grid">
+
+            <div class="stat-card">
+
+              <div class="stat-icon">
+                📋
+              </div>
+
+              <div class="stat-content">
+
+                <span>
+                  Total Requirements
+                </span>
+
+                <strong id="totalRequirements">
+                  0
+                </strong>
+
+              </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+              <div class="stat-icon">
+                ✅
+              </div>
+
+              <div class="stat-content">
+
+                <span>
+                  Completed
+                </span>
+
+                <strong id="completedRequirements">
+                  0
+                </strong>
+
+              </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+              <div class="stat-icon">
+                ⏳
+              </div>
+
+              <div class="stat-content">
+
+                <span>
+                  Pending
+                </span>
+
+                <strong id="pendingRequirements">
+                  0
+                </strong>
+
+              </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+              <div class="stat-icon">
+                ❌
+              </div>
+
+              <div class="stat-content">
+
+                <span>
+                  Rejected
+                </span>
+
+                <strong id="rejectedRequirements">
+                  0
+                </strong>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- Clearance Progress -->
+          <div class="card clearance-progress-card">
+
+            <div class="card-header">
+
+              <div>
+
+                <h3>
+                  Clearance Progress
+                </h3>
+
+                <p>
+                  Your overall clearance completion.
+                </p>
+
+              </div>
+
+              <strong
+                class="progress-percentage"
+                id="clearanceProgressPercentage"
+              >
+                0%
+              </strong>
+
+            </div>
+
+
+            <div class="progress-container">
+
+              <div class="progress-track">
+
+                <div
+                  class="progress-bar"
+                  id="clearanceProgressBar"
+                  style="width: 0%;"
+                ></div>
+
+              </div>
+
+            </div>
+
+
+            <div class="progress-details">
+
+              <span id="progressCompletedText">
+                0 completed
+              </span>
+
+              <span id="progressRemainingText">
+                0 remaining
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- Recent Activity -->
+          <div class="card">
+
+            <div class="card-header">
+
+              <div>
+
+                <h3>
+                  Recent Clearance Activity
+                </h3>
+
+                <p>
+                  Your latest clearance activities.
+                </p>
+
+              </div>
+
+              <button
+                type="button"
+                class="text-button"
+                data-section-link="history"
+              >
+                View All
+              </button>
+
+            </div>
+
+
+            <div
+              class="activity-list"
+              id="recentActivityList"
+            >
+
+              <div class="empty-state">
+
+                <div class="empty-state-icon">
+                  🕘
+                </div>
+
+                <h4>
+                  No recent activity
+                </h4>
+
+                <p>
+                  Your clearance activities will appear here.
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+        
+        
+                <!--
+          ======================================================
+          PROFILE SECTION
+          ======================================================
+        -->
+
+        <section
+          class="dashboard-section"
+          id="section-profile"
+          data-section-content="profile"
+        >
+
+          <div class="section-intro">
+
+            <h2>
+              My Profile
+            </h2>
+
+            <p>
+              View your verified student information.
+            </p>
+
+          </div>
+
+
+          <div class="card profile-card">
+
+            <div class="profile-header">
+
+              <div
+                class="large-student-avatar"
+                id="profileStudentAvatar"
+              >
+                S
+              </div>
+
+              <div>
+
+                <h3 id="profileStudentName">
+                  Student
+                </h3>
+
+                <p id="profileStudentMatric">
+                  —
+                </p>
+
+                <span
+                  class="status-badge"
+                  id="profileAccountStatus"
+                >
+                  Active
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="profile-details-grid">
+
+              <div class="profile-detail">
+                <span>
+                  Full Name
+                </span>
+
+                <strong id="profileFullName">
+                  —
+                </strong>
+              </div>
+
+
+              <div class="profile-detail">
+                <span>
+                  Matriculation Number
+                </span>
+
+                <strong id="profileMatricNumber">
+                  —
+                </strong>
+              </div>
+
+
+              <div class="profile-detail">
+                <span>
+                  JAMB Registration Number
+                </span>
+
+                <strong id="profileJambNumber">
+                  —
+                </strong>
+              </div>
+
+
+              <div class="profile-detail">
+                <span>
+                  Email Address
+                </span>
+
+                <strong id="profileEmail">
+                  —
+                </strong>
+              </div>
+
+
+              <div class="profile-detail">
+                <span>
+                  Phone Number
+                </span>
+
+                <strong id="profilePhone">
+                  —
+                </strong>
+              </div>
+
+
+              <div class="profile-detail">
+                <span>
+                  Date of Birth
+                </span>
+
+                <strong id="profileDateOfBirth">
+                  —
+                </strong>
+              </div>
+
+
+              <div class="profile-detail">
+                <span>
+                  Faculty
+                </span>
+
+                <strong id="profileFaculty">
+                  —
+                </strong>
+              </div>
+
+
+              <div class="profile-detail">
+                <span>
+                  Department
+                </span>
+
+                <strong id="profileDepartment">
+                  —
+                </strong>
+              </div>
+
+
+              <div class="profile-detail">
+                <span>
+                  Programme
+                </span>
+
+                <strong id="profileProgramme">
+                  —
+                </strong>
+              </div>
+
+
+              <div class="profile-detail">
+                <span>
+                  Current Level
+                </span>
+
+                <strong id="profileLevel">
+                  —
+                </strong>
+              </div>
+
+
+              <div class="profile-detail">
+                <span>
+                  Academic Session
+                </span>
+
+                <strong id="profileAcademicSession">
+                  —
+                </strong>
+              </div>
+
+
+              <div class="profile-detail">
+                <span>
+                  Admission Year
+                </span>
+
+                <strong id="profileAdmissionYear">
+                  —
+                </strong>
+              </div>
+
+
+              <div class="profile-detail">
+                <span>
+                  Graduation Year
+                </span>
+
+                <strong id="profileGraduationYear">
+                  —
+                </strong>
+              </div>
+
+
+              <div class="profile-detail">
+                <span>
+                  Admission Type
+                </span>
+
+                <strong id="profileAdmissionType">
+                  —
+                </strong>
+              </div>
+
+
+              <div class="profile-detail">
+                <span>
+                  Account Created
+                </span>
+
+                <strong id="profileCreatedAt">
+                  —
+                </strong>
+              </div>
+
+            </div>
+
+
+            <div class="profile-note">
+
+              <span class="profile-note-icon">
+                🔒
+              </span>
+
+              <p>
+                Your academic information is verified by the
+                institution. Contact the appropriate office if
+                any information is incorrect.
+              </p>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!--
+          ======================================================
+          CLEARANCE SECTION
+          ======================================================
+        -->
+
+        <section
+          class="dashboard-section"
+          id="section-clearance"
+          data-section-content="clearance"
+        >
+
+          <div class="section-intro">
+
+            <h2>
+              My Clearance
+            </h2>
+
+            <p>
+              Complete and track your clearance requirements.
+            </p>
+
+          </div>
+
+
+          <!-- Clearance Overview -->
+          <div class="card clearance-overview-card">
+
+            <div class="clearance-overview-header">
+
+              <div>
+
+                <span>
+                  Overall Clearance
+                </span>
+
+                <strong id="clearanceOverallStatus">
+                  Not Started
+                </strong>
+
+              </div>
+
+
+              <div
+                class="clearance-circle"
+                id="clearanceCircle"
+              >
+
+                <span id="clearanceCirclePercentage">
+                  0%
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- Clearance Requirements -->
+          <div class="card">
+
+            <div class="card-header">
+
+              <div>
+
+                <h3>
+                  Clearance Requirements
+                </h3>
+
+                <p>
+                  Requirements assigned to you.
+                </p>
+
+              </div>
+
+
+              <button
+                type="button"
+                class="refresh-button"
+                id="refreshClearanceButton"
+              >
+                ↻ Refresh
+              </button>
+
+            </div>
+
+
+            <div
+              class="clearance-list"
+              id="clearanceRequirementsList"
+            >
+
+              <div class="empty-state">
+
+                <div class="empty-state-icon">
+                  📋
+                </div>
+
+                <h4>
+                  Loading requirements...
+                </h4>
+
+                <p>
+                  Please wait while your clearance requirements
+                  are loaded.
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!--
+          ======================================================
+          DOCUMENTS SECTION
+          ======================================================
+        -->
+
+        <section
+          class="dashboard-section"
+          id="section-documents"
+          data-section-content="documents"
+        >
+
+          <div class="section-intro">
+
+            <h2>
+              My Documents
+            </h2>
+
+            <p>
+              View documents you have submitted for clearance.
+            </p>
+
+          </div>
+
+
+          <div class="card">
+
+            <div class="card-header">
+
+              <div>
+
+                <h3>
+                  Submitted Documents
+                </h3>
+
+                <p>
+                  Track your submitted clearance documents.
+                </p>
+
+              </div>
+
+
+              <button
+                type="button"
+                class="refresh-button"
+                id="refreshDocumentsButton"
+              >
+                ↻ Refresh
+              </button>
+
+            </div>
+
+
+            <div class="table-container">
+
+              <table class="data-table">
+
+                <thead>
+
+                  <tr>
+
+                    <th>
+                      Document
+                    </th>
+
+                    <th>
+                      Category
+                    </th>
+
+                    <th>
+                      Submitted
+                    </th>
+
+                    <th>
+                      Status
+                    </th>
+
+                    <th>
+                      Action
+                    </th>
+
+                  </tr>
+
+                </thead>
+
+
+                <tbody id="documentsTableBody">
+
+                  <tr>
+
+                    <td
+                      colspan="5"
+                      class="table-empty"
+                    >
+                      No documents submitted yet.
+                    </td>
+
+                  </tr>
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!--
+          ======================================================
+          NOTIFICATIONS SECTION
+          ======================================================
+        -->
+
+        <section
+          class="dashboard-section"
+          id="section-notifications"
+          data-section-content="notifications"
+        >
+
+          <div class="section-intro">
+
+            <h2>
+              Notifications
+            </h2>
+
+            <p>
+              Important updates about your account and clearance.
+            </p>
+
+          </div>
+
+
+          <div class="card">
+
+            <div class="card-header">
+
+              <div>
+
+                <h3>
+                  Your Notifications
+                </h3>
+
+              </div>
+
+
+              <button
+                type="button"
+                class="text-button"
+                id="markNotificationsReadButton"
+              >
+                Mark all as read
+              </button>
+
+            </div>
+
+
+            <div
+              class="notification-list"
+              id="notificationList"
+            >
+
+              <div class="empty-state">
+
+                <div class="empty-state-icon">
+                  🔔
+                </div>
+
+                <h4>
+                  No notifications
+                </h4>
+
+                <p>
+                  You are all caught up.
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!--
+          ======================================================
+          ANNOUNCEMENTS SECTION
+          ======================================================
+        -->
+
+        <section
+          class="dashboard-section"
+          id="section-announcements"
+          data-section-content="announcements"
+        >
+
+          <div class="section-intro">
+
+            <h2>
+              Announcements
+            </h2>
+
+            <p>
+              Important announcements from your institution.
+            </p>
+
+          </div>
+
+
+          <div
+            class="announcement-list"
+            id="announcementList"
+          >
+
+            <div class="empty-state">
+
+              <div class="empty-state-icon">
+                📢
+              </div>
+
+              <h4>
+                No announcements
+              </h4>
+
+              <p>
+                There are no new announcements at the moment.
+              </p>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!--
+          ======================================================
+          CLEARANCE HISTORY SECTION
+          ======================================================
+        -->
+
+        <section
+          class="dashboard-section"
+          id="section-history"
+          data-section-content="history"
+        >
+
+          <div class="section-intro">
+
+            <h2>
+              Clearance History
+            </h2>
+
+            <p>
+              View your previous clearance activities and status
+              changes.
+            </p>
+
+          </div>
+
+
+          <div class="card">
+
+            <div class="table-container">
+
+              <table class="data-table">
+
+                <thead>
+
+                  <tr>
+
+                    <th>
+                      Date
+                    </th>
+
+                    <th>
+                      Requirement
+                    </th>
+
+                    <th>
+                      Action
+                    </th>
+
+                    <th>
+                      Status
+                    </th>
+
+                  </tr>
+
+                </thead>
+
+
+                <tbody id="historyTableBody">
+
+                  <tr>
+
+                    <td
+                      colspan="4"
+                      class="table-empty"
+                    >
+                      No clearance history available.
+                    </td>
+
+                  </tr>
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </section>
+        
+                <!--
+          ======================================================
+          HELP & SUPPORT SECTION
+          ======================================================
+        -->
+
+        <section
+          class="dashboard-section"
+          id="section-help"
+          data-section-content="help"
+        >
+
+          <div class="section-intro">
+
+            <h2>
+              Help & Support
+            </h2>
+
+            <p>
+              Get assistance with your student clearance.
+            </p>
+
+          </div>
+
+
+          <div class="help-grid">
+
+            <!-- Clearance Guide -->
+            <div class="card help-card">
+
+              <div class="help-icon">
+                📋
+              </div>
+
+              <h3>
+                Clearance Guide
+              </h3>
+
+              <p>
+                Learn how to submit and complete your clearance
+                requirements.
+              </p>
+
+              <button
+                type="button"
+                class="secondary-button"
+                id="clearanceGuideButton"
+              >
+                View Guide
+              </button>
+
+            </div>
+
+
+            <!-- Contact Support -->
+            <div class="card help-card">
+
+              <div class="help-icon">
+                📞
+              </div>
+
+              <h3>
+                Contact Support
+              </h3>
+
+              <p>
+                Contact the appropriate office if you need
+                assistance.
+              </p>
+
+              <button
+                type="button"
+                class="secondary-button"
+                id="contactSupportButton"
+              >
+                Contact Support
+              </button>
+
+            </div>
+
+
+            <!-- FAQ -->
+            <div class="card help-card">
+
+              <div class="help-icon">
+                ❓
+              </div>
+
+              <h3>
+                Frequently Asked Questions
+              </h3>
+
+              <p>
+                Find answers to common questions about the
+                clearance process.
+              </p>
+
+              <button
+                type="button"
+                class="secondary-button"
+                id="faqButton"
+              >
+                View FAQ
+              </button>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!--
+          ======================================================
+          ACCOUNT SETTINGS SECTION
+          ======================================================
+        -->
+
+        <section
+          class="dashboard-section"
+          id="section-settings"
+          data-section-content="settings"
+        >
+
+          <div class="section-intro">
+
+            <h2>
+              Account Settings
+            </h2>
+
+            <p>
+              Manage your student account.
+            </p>
+
+          </div>
+
+
+          <div class="settings-grid">
+
+            <!-- Account Information -->
+            <div class="card settings-card">
+
+              <div class="settings-card-header">
+
+                <div class="settings-icon">
+                  👤
+                </div>
+
+                <div>
+
+                  <h3>
+                    Account Information
+                  </h3>
+
+                  <p>
+                    Your account details.
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <div class="settings-information">
+
+                <div>
+
+                  <span>
+                    Email
+                  </span>
+
+                  <strong id="settingsEmail">
+                    —
+                  </strong>
+
+                </div>
+
+
+                <div>
+
+                  <span>
+                    Account Status
+                  </span>
+
+                  <strong
+                    class="status-badge"
+                    id="settingsAccountStatus"
+                  >
+                    Active
+                  </strong>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- Security -->
+            <div class="card settings-card">
+
+              <div class="settings-card-header">
+
+                <div class="settings-icon">
+                  🔒
+                </div>
+
+                <div>
+
+                  <h3>
+                    Security
+                  </h3>
+
+                  <p>
+                    Manage your account security.
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <button
+                type="button"
+                class="secondary-button"
+                id="changePasswordButton"
+              >
+                Change Password
+              </button>
+
+            </div>
+
+
+            <!-- Logout -->
+            <div class="card settings-card">
+
+              <div class="settings-card-header">
+
+                <div class="settings-icon">
+                  🚪
+                </div>
+
+                <div>
+
+                  <h3>
+                    Sign Out
+                  </h3>
+
+                  <p>
+                    Sign out from your student account.
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <button
+                type="button"
+                class="danger-button"
+                id="settingsLogoutButton"
+              >
+                Logout
+              </button>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!--
+    ============================================================
+    GLOBAL TOAST / MESSAGE
+    ============================================================
+  -->
+
+  <div
+    class="toast-container"
+    id="toastContainer"
+    aria-live="polite"
+    aria-atomic="true"
+  ></div>
+
+
+  <!--
+    ============================================================
+    GENERAL MODAL
+    ============================================================
+  -->
+
+  <div
+    class="modal-overlay hidden"
+    id="studentModal"
+  >
+
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+
+      <div class="modal-header">
+
+        <div>
+
+          <h2 id="modalTitle">
+            Student Portal
+          </h2>
+
+          <p id="modalSubtitle">
+            Information
+          </p>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="modal-close-button"
+          id="modalCloseButton"
+          aria-label="Close"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <div
+        class="modal-body"
+        id="modalBody"
+      ></div>
+
+
+      <div
+        class="modal-footer"
+        id="modalFooter"
+      ></div>
+
+    </div>
+
+  </div>
+
+
+  <!--
+    ============================================================
+    LOGOUT CONFIRMATION MODAL
+    ============================================================
+  -->
+
+  <div
+    class="modal-overlay hidden"
+    id="logoutModal"
+  >
+
+    <div
+      class="modal small-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="logoutModalTitle"
+    >
+
+      <div class="modal-header">
+
+        <div>
+
+          <h2 id="logoutModalTitle">
+            Logout
+          </h2>
+
+          <p>
+            Confirm account sign out.
+          </p>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="modal-close-button"
+          id="logoutModalClose"
+          aria-label="Close"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <div class="modal-body">
+
+        <div class="confirmation-content">
+
+          <div class="confirmation-icon">
+            🚪
+          </div>
+
+          <h3>
+            Are you sure you want to logout?
+          </h3>
+
+          <p>
+            You will need to sign in again to access your
+            student dashboard.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="modal-footer">
+
+        <button
+          type="button"
+          class="secondary-button"
+          id="cancelLogoutButton"
+        >
+          Cancel
+        </button>
+
+
+        <button
+          type="button"
+          class="danger-button"
+          id="confirmLogoutButton"
+        >
+          Logout
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!--
+    ============================================================
+    PAGE ERROR
+    ============================================================
+  -->
+
+  <div
+    class="page-error hidden"
+    id="pageError"
+  >
+
+    <div class="page-error-content">
+
+      <div class="page-error-icon">
+        ⚠️
+      </div>
+
+      <h2>
+        Unable to Load Dashboard
+      </h2>
+
+      <p id="pageErrorMessage">
+        Something went wrong while loading your dashboard.
+      </p>
+
+
+      <button
+        type="button"
+        class="primary-button"
+        id="retryDashboardButton"
+      >
+        Try Again
+      </button>
+
+
+      <button
+        type="button"
+        class="secondary-button"
+        id="returnToLoginButton"
+      >
+        Return to Login
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!--
+    ============================================================
+    STUDENT DASHBOARD JAVASCRIPT
+    ============================================================
+  -->
+
+  <script
+    type="module"
+    src="student-dashboard.js"
+  ></script>
+
+</body>
+</html>

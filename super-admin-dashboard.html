@@ -1,0 +1,3319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="theme-color"
+    content="#0F2D6B"
+    id="themeColor"
+  >
+
+  <meta
+    name="description"
+    content="Institution Super Admin Dashboard"
+  >
+
+  <meta
+    name="apple-mobile-web-app-capable"
+    content="yes"
+  >
+
+  <meta
+    name="apple-mobile-web-app-status-bar-style"
+    content="default"
+  >
+
+  <meta
+    name="apple-mobile-web-app-title"
+    content="Online Clearance"
+  >
+
+  <title>
+    Super Admin Dashboard | Online Clearance
+  </title>
+
+
+  <!-- =====================================================
+       PWA
+  ====================================================== -->
+
+  <link
+    rel="manifest"
+    href="manifest.json"
+  >
+
+
+  <!-- =====================================================
+       CSS
+  ====================================================== -->
+
+  <link
+    rel="stylesheet"
+    href="super-admin-dashboard.css"
+  >
+
+
+  <!-- =====================================================
+       DASHBOARD STRUCTURE SAFETY
+  ====================================================== -->
+
+  <style id="dashboard-structure-safety">
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+
+    body {
+      min-height: 100vh;
+    }
+
+
+    .dashboard-app {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      position: relative;
+    }
+
+
+    .main-area,
+    .dashboard-content {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+
+    .table-wrapper {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+
+    img {
+      max-width: 100%;
+    }
+
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+
+    button {
+      cursor: pointer;
+    }
+
+
+    .hidden {
+      display: none !important;
+    }
+
+
+    /*
+     * Mobile safety
+     */
+
+    @media (max-width: 768px) {
+
+      .main-area {
+        width: 100%;
+        min-width: 0;
+      }
+
+
+      .dashboard-content {
+        width: 100%;
+        min-width: 0;
+      }
+
+
+      .top-header,
+      .top-header-left,
+      .top-header-right {
+        min-width: 0;
+      }
+
+
+      .page-heading,
+      .header-profile-info {
+        min-width: 0;
+      }
+
+
+      .page-heading h1,
+      .header-profile-info strong {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+
+      .quick-actions-grid,
+      .statistics-grid,
+      .dashboard-two-columns,
+      .settings-grid,
+      .reports-grid,
+      .feature-placeholder-grid,
+      .academic-grid {
+        min-width: 0;
+        max-width: 100%;
+      }
+
+
+      .welcome-card {
+        min-width: 0;
+        max-width: 100%;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       DASHBOARD APPLICATION
+  ====================================================== -->
+
+  <div
+    class="dashboard-app"
+    id="dashboardApp"
+  >
+
+
+    <!-- ===================================================
+         MOBILE OVERLAY
+         JS will open/close this when sidebar is active.
+    ==================================================== -->
+
+    <div
+      class="mobile-overlay"
+      id="mobileOverlay"
+      aria-hidden="true"
+    ></div>
+
+
+    <!-- ===================================================
+         SIDEBAR
+    ==================================================== -->
+
+    <aside
+      class="sidebar"
+      id="sidebar"
+      aria-label="Institution navigation"
+      aria-hidden="false"
+    >
+
+
+      <!-- =================================================
+           SIDEBAR BRAND
+      ================================================== -->
+
+      <div class="sidebar-brand">
+
+
+        <div class="sidebar-logo-wrapper">
+
+          <img
+            src="logo.png"
+            id="sidebarInstitutionLogo"
+            data-institution-logo="true"
+            class="sidebar-logo"
+            alt="Institution Logo"
+          >
+
+        </div>
+
+
+        <div class="sidebar-brand-info">
+
+          <h2
+            id="sidebarInstitutionName"
+            class="sidebar-institution-name"
+          >
+            Loading...
+          </h2>
+
+
+          <span class="sidebar-admin-label">
+            Super Admin
+          </span>
+
+        </div>
+
+
+        <!--
+          IMPORTANT:
+          This button is separate from the mobile menu button.
+          It closes the sidebar when the sidebar is already open.
+        -->
+
+        <button
+          type="button"
+          class="sidebar-close-button"
+          id="sidebarCloseButton"
+          aria-label="Close navigation menu"
+          aria-controls="sidebar"
+          aria-expanded="false"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <!-- =================================================
+           SIDEBAR NAVIGATION
+      ================================================== -->
+
+      <nav
+        class="sidebar-navigation"
+        id="sidebarNavigation"
+        aria-label="Main Navigation"
+      >
+
+
+        <!-- ===============================================
+             OVERVIEW
+        ================================================ -->
+
+        <div class="navigation-section">
+
+
+          <span class="navigation-section-title">
+            Overview
+          </span>
+
+
+          <button
+            type="button"
+            class="nav-item active"
+            data-section="dashboard"
+            data-title="Dashboard"
+            aria-current="page"
+          >
+
+            <span
+              class="nav-icon"
+              aria-hidden="true"
+            >
+              🏠
+            </span>
+
+
+            <span class="nav-text">
+              Dashboard
+            </span>
+
+          </button>
+
+        </div>
+
+
+        <!-- ===============================================
+             PEOPLE
+        ================================================ -->
+
+        <div class="navigation-section">
+
+
+          <span class="navigation-section-title">
+            People
+          </span>
+
+
+          <!-- STUDENTS -->
+
+          <button
+            type="button"
+            class="nav-item"
+            data-section="students"
+            data-title="Students"
+          >
+
+            <span
+              class="nav-icon"
+              aria-hidden="true"
+            >
+              👨‍🎓
+            </span>
+
+
+            <span class="nav-text">
+              Students
+            </span>
+
+
+            <span
+              class="nav-badge"
+              id="studentNavCount"
+            >
+              0
+            </span>
+
+          </button>
+
+
+          <!-- OFFICERS -->
+
+          <button
+            type="button"
+            class="nav-item"
+            data-section="officers"
+            data-title="Officers"
+          >
+
+            <span
+              class="nav-icon"
+              aria-hidden="true"
+            >
+              👮
+            </span>
+
+
+            <span class="nav-text">
+              Officers
+            </span>
+
+
+            <span
+              class="nav-badge"
+              id="officerNavCount"
+            >
+              0
+            </span>
+
+          </button>
+
+
+          <!-- SUPER ADMINS -->
+
+          <button
+            type="button"
+            class="nav-item"
+            data-section="super-admins"
+            data-title="Super Admins"
+          >
+
+            <span
+              class="nav-icon"
+              aria-hidden="true"
+            >
+              🛡️
+            </span>
+
+
+            <span class="nav-text">
+              Super Admins
+            </span>
+
+          </button>
+
+        </div>
+
+
+        <!-- ===============================================
+             CLEARANCE
+        ================================================ -->
+
+        <div class="navigation-section">
+
+
+          <span class="navigation-section-title">
+            Clearance
+          </span>
+
+
+          <!-- CLEARANCE -->
+
+          <button
+            type="button"
+            class="nav-item"
+            data-section="clearance"
+            data-title="Clearance"
+          >
+
+            <span
+              class="nav-icon"
+              aria-hidden="true"
+            >
+              📋
+            </span>
+
+
+            <span class="nav-text">
+              Clearance
+            </span>
+
+          </button>
+
+
+          <!-- DOCUMENTS -->
+
+          <button
+            type="button"
+            class="nav-item"
+            data-section="documents"
+            data-title="Documents"
+          >
+
+            <span
+              class="nav-icon"
+              aria-hidden="true"
+            >
+              📄
+            </span>
+
+
+            <span class="nav-text">
+              Documents
+            </span>
+
+          </button>
+
+        </div>
+
+
+        <!-- ===============================================
+             ACADEMIC
+        ================================================ -->
+
+        <div class="navigation-section">
+
+
+          <span class="navigation-section-title">
+            Academic
+          </span>
+
+
+          <!-- FACULTIES -->
+
+          <button
+            type="button"
+            class="nav-item"
+            data-section="faculties"
+            data-title="Faculties"
+          >
+
+            <span
+              class="nav-icon"
+              aria-hidden="true"
+            >
+              🏛️
+            </span>
+
+
+            <span class="nav-text">
+              Faculties
+            </span>
+
+          </button>
+
+
+          <!-- DEPARTMENTS -->
+
+          <button
+            type="button"
+            class="nav-item"
+            data-section="departments"
+            data-title="Departments"
+          >
+
+            <span
+              class="nav-icon"
+              aria-hidden="true"
+            >
+              🏢
+            </span>
+
+
+            <span class="nav-text">
+              Departments
+            </span>
+
+          </button>
+
+
+          <!-- PROGRAMMES -->
+
+          <button
+            type="button"
+            class="nav-item"
+            data-section="programmes"
+            data-title="Programmes"
+          >
+
+            <span
+              class="nav-icon"
+              aria-hidden="true"
+            >
+              🎓
+            </span>
+
+
+            <span class="nav-text">
+              Programmes
+            </span>
+
+          </button>
+
+        </div>
+
+
+        <!-- ===============================================
+             MANAGEMENT
+        ================================================ -->
+
+        <div class="navigation-section">
+
+
+          <span class="navigation-section-title">
+            Management
+          </span>
+
+
+          <!-- REPORTS -->
+
+          <button
+            type="button"
+            class="nav-item"
+            data-section="reports"
+            data-title="Reports"
+          >
+
+            <span
+              class="nav-icon"
+              aria-hidden="true"
+            >
+              📊
+            </span>
+
+
+            <span class="nav-text">
+              Reports
+            </span>
+
+          </button>
+
+
+          <!-- ACTIVITY LOG -->
+
+          <button
+            type="button"
+            class="nav-item"
+            data-section="activity"
+            data-title="Activity Log"
+          >
+
+            <span
+              class="nav-icon"
+              aria-hidden="true"
+            >
+              📝
+            </span>
+
+
+            <span class="nav-text">
+              Activity Log
+            </span>
+
+          </button>
+
+
+          <!-- SETTINGS -->
+
+          <button
+            type="button"
+            class="nav-item"
+            data-section="settings"
+            data-title="Institution Settings"
+          >
+
+            <span
+              class="nav-icon"
+              aria-hidden="true"
+            >
+              ⚙️
+            </span>
+
+
+            <span class="nav-text">
+              Institution Settings
+            </span>
+
+          </button>
+
+        </div>
+
+      </nav>
+
+
+      <!-- =================================================
+           SIDEBAR FOOTER
+      ================================================== -->
+
+      <div class="sidebar-footer">
+
+
+        <!-- PROFILE -->
+
+        <button
+          type="button"
+          class="sidebar-footer-button"
+          id="sidebarProfileButton"
+          data-section="profile"
+        >
+
+          <span
+            class="footer-button-icon"
+            aria-hidden="true"
+          >
+            👤
+          </span>
+
+
+          <span>
+            My Profile
+          </span>
+
+        </button>
+
+
+        <!-- LOGOUT -->
+
+        <button
+          type="button"
+          class="sidebar-footer-button logout-button"
+          id="logoutButton"
+        >
+
+          <span
+            class="footer-button-icon"
+            aria-hidden="true"
+          >
+            🚪
+          </span>
+
+
+          <span>
+            Logout
+          </span>
+
+        </button>
+
+      </div>
+
+    </aside>
+
+
+    <!-- ===================================================
+         MAIN AREA
+    ==================================================== -->
+
+    <div class="main-area">
+
+
+      <!-- =================================================
+           TOP HEADER
+      ================================================== -->
+
+      <header
+        class="top-header"
+        id="topHeader"
+      >
+
+
+        <!-- ===============================================
+             HEADER LEFT
+        ================================================ -->
+
+        <div class="top-header-left">
+
+
+          <!--
+            MOBILE MENU BUTTON
+
+            This MUST remain a real button and must not
+            be replaced by an icon-only decorative element.
+
+            JS will:
+            1. Open sidebar
+            2. Show mobile overlay
+            3. Change aria-expanded
+            4. Close when overlay is clicked
+          -->
+
+          <button
+            type="button"
+            class="mobile-menu-button"
+            id="mobileMenuButton"
+            aria-label="Open navigation menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+
+            <span
+              class="menu-icon"
+              aria-hidden="true"
+            >
+              ☰
+            </span>
+
+          </button>
+
+
+          <!-- =============================================
+               PAGE HEADING
+          ============================================== -->
+
+          <div class="page-heading">
+
+
+            <span
+              class="page-heading-small"
+              id="headerInstitutionShortName"
+            >
+              Institution
+            </span>
+
+
+            <h1
+              id="pageTitle"
+            >
+              Dashboard
+            </h1>
+
+          </div>
+
+        </div>
+
+
+        <!-- ===============================================
+             HEADER RIGHT
+        ================================================ -->
+
+        <div class="top-header-right">
+
+
+          <!-- =============================================
+               NOTIFICATION BUTTON
+          ============================================== -->
+
+          <button
+            type="button"
+            class="header-icon-button"
+            id="notificationButton"
+            aria-label="Notifications"
+            aria-controls="notificationPanel"
+            aria-expanded="false"
+          >
+
+            <span
+              aria-hidden="true"
+            >
+              🔔
+            </span>
+
+
+            <span
+              class="notification-dot hidden"
+              id="notificationDot"
+              aria-hidden="true"
+            ></span>
+
+          </button>
+
+
+          <!-- =============================================
+               PROFILE BUTTON
+          ============================================== -->
+
+          <button
+            type="button"
+            class="header-profile"
+            id="headerProfileButton"
+            aria-controls="profileDropdown"
+            aria-expanded="false"
+          >
+
+
+            <div
+              class="header-profile-avatar"
+              id="headerProfileAvatar"
+              aria-hidden="true"
+            >
+              SA
+            </div>
+
+
+            <div class="header-profile-info">
+
+
+              <strong
+                id="headerAdminName"
+              >
+                Loading...
+              </strong>
+
+
+              <span
+                id="headerAdminRole"
+              >
+                Super Admin
+              </span>
+
+            </div>
+
+
+            <span
+              class="profile-arrow"
+              aria-hidden="true"
+            >
+              ▼
+            </span>
+
+          </button>
+
+        </div>
+
+      </header>
+
+
+      <!-- =================================================
+           DASHBOARD CONTENT
+      ================================================== -->
+
+      <main
+        class="dashboard-content"
+        id="dashboardContent"
+      >
+
+
+        <!-- ===============================================
+             GLOBAL DASHBOARD MESSAGE
+        ================================================ -->
+
+        <div
+          id="dashboardMessage"
+          class="dashboard-message hidden"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+
+        <!-- ===============================================
+             DASHBOARD SECTION
+        ================================================ -->
+
+        <section
+          class="dashboard-section active"
+          id="section-dashboard"
+          data-section-content="dashboard"
+        >
+
+
+          <!-- =============================================
+               WELCOME CARD
+          ============================================== -->
+
+          <div class="welcome-card">
+
+
+            <div class="welcome-content">
+
+
+              <span class="welcome-label">
+                Welcome back
+              </span>
+
+
+              <h2
+                id="welcomeAdminName"
+              >
+                Super Admin
+              </h2>
+
+
+              <p>
+                Manage your institution, students,
+                officers and clearance activities
+                from one place.
+              </p>
+
+            </div>
+
+
+            <div class="welcome-logo">
+
+
+              <img
+                src="logo.png"
+                id="welcomeInstitutionLogo"
+                data-institution-logo="true"
+                alt="Institution Logo"
+              >
+
+            </div>
+
+          </div>
+
+
+          <!-- =============================================
+               QUICK ACTIONS HEADING
+          ============================================== -->
+
+          <div class="section-heading">
+
+
+            <div>
+
+
+              <h2>
+                Quick Actions
+              </h2>
+
+
+              <p>
+                Common administrative tasks
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <!-- =============================================
+               QUICK ACTIONS GRID
+          ============================================== -->
+
+          <div class="quick-actions-grid">
+
+
+            <!-- ADD STUDENT -->
+
+            <button
+              type="button"
+              class="quick-action-card"
+              data-section="students"
+              data-action="add-student"
+            >
+
+              <span
+                class="quick-action-icon"
+                aria-hidden="true"
+              >
+                ➕
+              </span>
+
+
+              <span class="quick-action-title">
+                Add Student
+              </span>
+
+
+              <span class="quick-action-description">
+                Register a new student
+              </span>
+
+            </button>
+
+
+            <!-- MANAGE STUDENTS -->
+
+            <button
+              type="button"
+ 
+ <!-- MANAGE STUDENTS -->
+
+<button
+  type="button"
+  class="quick-action-card"
+  data-section="students"
+  data-action="manage-students"
+>
+
+  <span
+    class="quick-action-icon"
+    aria-hidden="true"
+  >
+    🎓
+  </span>
+
+  <span
+class="quick-action-title">
+    Manage Students
+  </span>
+
+  <span
+class="quick-action-description">
+    View and manage student
+records
+  </span>
+
+</button>
+
+<!-- MANAGE OFFICERS -->
+
+<button
+  type="button"
+  class="quick-action-card"
+  data-section="officers"
+  data-action="manage-officers"
+>
+
+  <span
+    class="quick-action-icon"
+    aria-hidden="true"
+  >
+    👮
+  </span>
+
+  <span
+class="quick-action-title">
+    Manage Officers
+  </span>
+
+  <span
+class="quick-action-description">
+    Manage clearance officers
+  </span>
+
+</button>
+
+<!-- SUPER ADMINS -->
+
+<button
+  type="button"
+  class="quick-action-card"
+  data-section="super-admins"
+  data-action="manage-super-admins"
+>
+
+  <span
+    class="quick-action-icon"
+    aria-hidden="true"
+  >
+    🛡️
+  </span>
+
+  <span
+class="quick-action-title">
+    Super Admins
+  </span>
+
+  <span
+class="quick-action-description">
+    Manage administrator access
+  </span>
+
+</button>
+
+<!-- CLEARANCE -->
+
+<button
+  type="button"
+  class="quick-action-card"
+  data-section="clearance"
+  data-action="manage-clearance"
+>
+
+  <span
+    class="quick-action-icon"
+    aria-hidden="true"
+  >
+    📋
+  </span>
+
+  <span
+class="quick-action-title">
+    Clearance
+  </span>
+
+  <span
+class="quick-action-description">
+    Manage clearance processes
+  </span>
+
+</button>
+
+<!-- REPORTS -->
+
+<button
+  type="button"
+  class="quick-action-card"
+  data-section="reports"
+  data-action="view-reports"
+>
+
+  <span
+    class="quick-action-icon"
+    aria-hidden="true"
+  >
+    📊
+  </span>
+
+  <span
+class="quick-action-title">
+    Reports
+  </span>
+
+  <span
+class="quick-action-description">
+    View institutional reports
+  </span>
+
+</button>
+
+</div>
+
+<div id="clearanceProcesses"></div>
+
+<!-- =============================================
+              STATISTICS HEADING
+============================================= -->
+
+<div
+  class="section-heading
+statistics-heading"
+>
+
+  <div>
+
+    <h2>
+      Institution Overview
+    </h2>
+
+    <p>
+      Current statistics for your
+institution
+    </p>
+
+  </div>
+
+</div>
+
+<!-- =============================================
+              STATISTICS GRID
+============================================= -->
+
+<div class="statistics-grid">
+
+  <!-- STUDENTS -->
+
+  <div class="stat-card">
+
+    <div class="stat-card-top">
+
+      <div
+        class="stat-icon
+students-icon"
+        aria-hidden="true"
+      >
+        🎓
+      </div>
+
+      <span class="stat-label">
+        Students
+      </span>
+
+    </div>
+
+    <strong
+      class="stat-number"
+      id="totalStudents"
+    >
+      -
+    </strong>
+
+    <span
+class="stat-description">
+      Registered student records
+    </span>
+
+  </div>
+
+  <!-- STUDENT ACCOUNTS -->
+
+  <div class="stat-card">
+
+    <div class="stat-card-top">
+
+      <div
+        class="stat-icon
+accounts-icon"
+        aria-hidden="true"
+      >
+        👤
+      </div>
+
+      <span class="stat-label">
+        Student Accounts
+      </span>
+
+    </div>
+
+    <strong
+      class="stat-number"
+      id="studentAccounts"
+    >
+      -
+    </strong>
+
+    <span
+class="stat-description">
+      Students with platform
+accounts
+    </span>
+
+  </div>
+
+  <!-- VERIFIED -->
+
+  <div class="stat-card">
+
+    <div class="stat-card-top">
+
+      <div
+        class="stat-icon
+verified-icon"
+        aria-hidden="true"
+      >
+        ✓
+      </div>
+
+      <span class="stat-label">
+        Verified
+      </span>
+
+    </div>
+
+    <strong
+      class="stat-number"
+      id="verifiedStudents"
+    >
+      -
+    </strong>
+
+    <span
+class="stat-description">
+      Verified student records
+    </span>
+
+  </div>
+
+  <!-- OFFICERS -->
+
+  <div class="stat-card">
+
+    <div class="stat-card-top">
+
+      <div
+        class="stat-icon
+officers-icon"
+        aria-hidden="true"
+      >
+        👮
+      </div>
+
+      <span class="stat-label">
+        Officers
+      </span>
+
+    </div>
+
+    <strong
+      class="stat-number"
+      id="totalOfficers"
+    >
+      -
+    </strong>
+
+    <span
+class="stat-description">
+      Active institution officers
+    </span>
+
+  </div>
+
+  <!-- PENDING CLEARANCE -->
+
+  <div class="stat-card">
+
+    <div class="stat-card-top">
+
+      <div
+        class="stat-icon
+pending-icon"
+        aria-hidden="true"
+      >
+        ⏳
+      </div>
+
+      <span class="stat-label">
+        Pending Clearance
+      </span>
+
+    </div>
+
+    <strong
+      class="stat-number"
+      id="pendingClearance"
+    >
+      -
+    </strong>
+
+    <span
+class="stat-description">
+      Students awaiting clearance
+    </span>
+
+  </div>
+  </div>
+  
+  <!-- =============================================
+              TWO COLUMN DASHBOARD AREA
+============================================= -->
+
+    <div
+class="dashboard-two-columns">
+
+      <!-- =============================================
+                    RECENT ACTIVITIES
+============================================= -->
+
+      <div class="dashboard-panel">
+
+        <div class="panel-header">
+
+          <div>
+
+            <h3>
+              Recent Activity
+            </h3>
+
+            <p>
+              Latest administrative
+activities
+            </p>
+
+          </div>
+
+          <button
+            type="button"
+            class="panel-link"
+            data-section="activity"
+          >
+            View All
+          </button>
+
+        </div>
+
+        <div
+          class="activity-list"
+          id="recentActivityList"
+        >
+
+          <div class="empty-state
+small">
+
+            <span
+              class="empty-icon"
+              aria-hidden="true"
+            >
+              📝
+            </span>
+
+            <p>
+              No recent activities
+yet.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- =============================================
+                    CLEARANCE SUMMARY
+============================================= -->
+
+      <div class="dashboard-panel">
+
+        <div class="panel-header">
+
+          <div>
+
+            <h3>
+              Clearance Overview
+            </h3>
+
+            <p>
+              Current clearance status
+            </p>
+
+          </div>
+
+          <button
+            type="button"
+            class="panel-link"
+            data-section="clearance"
+          >
+            Manage
+          </button>
+
+        </div>
+
+        <div
+class="clearance-summary">
+
+          <!-- OVERALL PROGRESS -->
+
+          <div
+class="progress-summary">
+
+            <div
+class="progress-summary-top">
+
+              <span>
+                Overall Progress
+              </span>
+
+              <strong
+id="clearancePercentage"
+              >
+                0%
+              </strong>
+
+            </div>
+
+            <div
+              class="progress-bar"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-label="Clearance
+progress"
+            >
+
+              <div
+                class="progress-fill"
+                id="clearanceProgress"
+                style="width: 0%"
+              ></div>
+
+            </div>
+
+          </div>
+
+          <!-- MINI CLEARANCE
+STATISTICS -->
+
+          <div
+class="clearance-mini-grid">
+
+            <!-- PENDING -->
+
+            <div>
+
+              <strong
+id="clearancePendingMini"
+              >
+                0
+              </strong>
+
+              <span>
+                Pending
+              </span>
+
+            </div>
+
+            <!-- COMPLETED -->
+
+            <div>
+
+              <strong
+id="clearanceCompletedMini"
+              >
+                0
+              </strong>
+
+              <span>
+                Completed
+              </span>
+
+            </div>
+
+            <!-- ISSUES -->
+
+            <div>
+
+              <strong
+id="clearanceRejectedMini"
+              >
+                0
+              </strong>
+
+              <span>
+                Issue
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =============================================
+                STUDENTS SECTION
+============================================= -->
+
+  <section
+    class="dashboard-section"
+    id="section-students"
+    data-section-content="students"
+  >
+
+    <div class="section-header-large">
+
+      <div>
+
+        <span class="section-kicker">
+          Student Management
+        </span>
+
+        <h2>
+          Students
+        </h2>
+
+        <p>
+          Add, search and manage
+student records.
+        </p>
+
+      </div>
+
+      <button
+        type="button"
+        class="primary-button"
+        id="addStudentButton"
+        data-action="add-student"
+      >
+        + Add Student
+      </button>
+
+    </div>
+
+    <!-- STUDENT TOOLBAR -->
+
+    <div class="management-toolbar">
+
+      <div class="search-box">
+
+        <span
+          aria-hidden="true"
+        >
+          🔍
+        </span>
+
+        <input
+          type="search"
+          id="studentSearch"
+          placeholder="Search by name,
+matric or JAMB number..."
+          autocomplete="off"
+        >
+
+      </div>
+
+      <button
+        type="button"
+        class="secondary-button"
+        id="importStudentsButton"
+        data-action="import-students"
+      >
+        📥 Import Students
+      </button>
+
+    </div>
+
+    <!-- STUDENT TABLE -->
+
+    <div class="dashboard-panel
+table-panel">
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>
+                Student
+              </th>
+
+                         <th>
+                Matric Number
+              </th>
+
+              <th>
+                JAMB Number
+              </th>
+
+              <th>
+                Programme
+              </th>
+
+              <th>
+                Level
+              </th>
+
+              <th>
+                Account
+              </th>
+
+              <th>
+                Action
+              </th>
+
+            </tr>
+
+          </thead>
+
+          <tbody
+            id="studentsTableBody"
+          >
+
+            <tr>
+
+              <td
+                colspan="7"
+                class="table-empty"
+              >
+                Loading students...
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =============================================
+                OFFICERS SECTION
+============================================= -->
+
+  <section
+    class="dashboard-section"
+    id="section-officers"
+    data-section-content="officers"
+  >
+
+    <div class="section-header-large">
+
+      <div>
+
+        <span class="section-kicker">
+          Access Management
+        </span>
+
+        <h2>
+          Officers
+        </h2>
+
+        <p>
+          Manage officers and their
+clearance permissions.
+        </p>
+
+      </div>
+
+      <button
+        type="button"
+        class="primary-button"
+        id="addOfficerButton"
+        data-action="add-officer"
+      >
+        + Add Officer
+      </button>
+
+    </div>
+
+    <div class="dashboard-panel">
+
+      <div
+        class="officer-grid"
+        id="officerGrid"
+      >
+
+        <div class="empty-state">
+
+          <span
+            class="empty-icon"
+            aria-hidden="true"
+          >
+            👮
+          </span>
+
+          <h3>
+            No officers loaded
+          </h3>
+
+          <p>
+            Officers will appear here
+once they are added.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =============================================
+              SUPER ADMINS SECTION
+============================================= -->
+
+  <section
+    class="dashboard-section"
+    id="section-super-admins"
+    data-section-content="super-admins"
+  >
+
+    <div class="section-header-large">
+
+      <div>
+
+        <span class="section-kicker">
+          Administrator Access
+        </span>
+
+        <h2>
+          Super Admins
+        </h2>
+
+        <p>
+          Manage administrators who
+have access to this institution.
+        </p>
+
+      </div>
+
+      <button
+        type="button"
+        class="primary-button"
+        id="addSuperAdminButton"
+        data-action="add-super-admin"
+      >
+        + Add Super Admin
+      </button>
+
+    </div>
+
+    <!-- PERMISSION NOTICE -->
+
+    <div class="permission-notice">
+
+      <span
+        class="permission-notice-icon"
+        aria-hidden="true"
+      >
+        🛡️
+      </span>
+
+      <div>
+
+        <strong>
+          Administrator permissions
+        </strong>
+
+        <p>
+          Full-Control Super Admins
+can manage administrator access and perform
+high-level institution operations.
+          Standard-Control Super
+Admins can manage normal institution
+operations but cannot add/remove Super
+Admins or permanently delete the
+institution.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- SUPER ADMIN LIST -->
+
+    <div class="dashboard-panel">
+
+      <div
+        class="super-admin-list"
+        id="superAdminList"
+      >
+
+        <div class="empty-state">
+
+          <span
+            class="empty-icon"
+            aria-hidden="true"
+          >
+            🛡️
+          </span>
+
+          <h3>
+            Loading administrators...
+          </h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- =============================================
+                    DANGER ZONE
+============================================= -->
+
+    <div class="danger-zone">
+
+      <div class="danger-zone-header">
+
+        <div>
+
+          <span class="danger-kicker">
+            DANGER ZONE
+          </span>
+
+          <h3>
+            Institution & Account
+Security
+          </h3>
+
+          <p>
+            Destructive actions
+require additional verification.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="danger-actions">
+
+        <!-- EXIT INSTITUTION -->
+
+        <div class="danger-action">
+
+          <div>
+
+            <strong>
+              Exit Institution
+            </strong>
+
+            <p>
+              Remove your Super Admin
+access. Another Super Admin must remain
+before you can exit.
+            </p>
+
+          </div>
+
+          <button
+            type="button"
+            class="danger-outline-button"
+            id="exitInstitutionButton"
+            data-action="exit-institution"
+          >
+            Exit
+          </button>
+
+        </div>
+
+        <!-- DELETE INSTITUTION -->
+
+        <div class="danger-action
+permanent">
+
+          <div>
+
+            <strong>
+              Permanently Delete
+Institution
+            </strong>
+
+            <p>
+              Permanently remove the
+institution and its associated system data.
+This action requires strong verification.
+            </p>
+
+          </div>
+
+          <button
+            type="button"
+            class="danger-button"
+            id="deleteInstitutionButton"
+            data-action="delete-institution"
+          >
+            Delete Institution
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+  
+  
+
+<!-- =======================================================
+      CLEARANCE SECTION
+======================================================= -->
+
+<section
+  class="dashboard-section"
+  id="section-clearance"
+>
+
+  <div class="section-header-large">
+
+    <div>
+
+      <span class="section-kicker">
+        Clearance Management
+      </span>
+
+      <h2>
+        Clearance
+      </h2>
+
+      <p>
+        Configure and monitor student clearance.
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      class="primary-button"
+      id="createClearanceButton"
+    >
+      + Create Clearance
+    </button>
+
+  </div>
+
+
+  <!-- =====================================================
+       CLEARANCE PROCESS LIST
+  ====================================================== -->
+
+  <div class="clearance-list-section">
+
+    <div class="list-section-header">
+
+      <div>
+        <h3>
+          Clearance Processes
+        </h3>
+
+        <p>
+          View, edit and manage created clearance processes.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div
+      class="clearance-process-grid"
+      id="clearanceProcessGrid"
+    >
+
+      <!-- Created clearance cards will appear here -->
+
+    </div>
+</hr>
+  </div>
+
+
+  <!-- =====================================================
+       CLEARANCE INFORMATION
+  ====================================================== -->
+
+  <div class="feature-placeholder-grid">
+
+    <div class="feature-card">
+
+      <span>
+        🔄
+      </span>
+
+      <h3>
+        Clearance Progress
+      </h3>
+
+      <p>
+        Monitor students moving through each stage.
+      </p>
+
+    </div>
+
+
+    <div class="feature-card">
+
+      <span>
+        ✓
+      </span>
+
+      <h3>
+        Approvals
+      </h3>
+
+      <p>
+        Review and manage clearance approvals.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =======================================================
+      DOCUMENTS SECTION
+======================================================= -->
+
+<section
+  class="dashboard-section"
+  id="section-documents"
+>
+
+  <div class="section-header-large">
+
+    <div>
+
+      <span class="section-kicker">
+        Document Management
+      </span>
+
+      <h2>
+        Documents
+      </h2>
+
+      <p>
+        Configure documents required during clearance.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="primary-button"
+      id="addDocumentButton"
+    >
+      + Add Requirement
+    </button>
+
+  </div>
+
+
+  <div class="dashboard-panel">
+
+    <div
+      class="document-list"
+      id="documentList"
+    >
+
+      <div class="empty-state">
+
+        <span class="empty-icon">
+          📄
+        </span>
+
+        <h3>
+          No document requirements
+        </h3>
+
+        <p>
+          Document requirements will appear here.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =======================================================
+      FACULTIES SECTION
+======================================================= -->
+
+<section
+  class="dashboard-section"
+  id="section-faculties"
+>
+
+  <div class="section-header-large">
+
+    <div>
+
+      <span class="section-kicker">
+        Academic Structure
+      </span>
+
+      <h2>
+        Faculties
+      </h2>
+
+      <p>
+        Manage the faculties of your institution.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="primary-button"
+      id="addFacultyButton"
+    >
+      + Add Faculty
+    </button>
+
+  </div>
+
+
+  <div
+    class="academic-grid"
+    id="facultyGrid"
+  >
+
+    <div class="empty-state">
+
+      <span class="empty-icon">
+        🏛️
+      </span>
+
+      <h3>
+        No faculties loaded
+      </h3>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =======================================================
+      DEPARTMENTS SECTION
+======================================================= -->
+
+<section
+  class="dashboard-section"
+  id="section-departments"
+>
+
+  <div class="section-header-large">
+
+    <div>
+
+      <span class="section-kicker">
+        Academic Structure
+      </span>
+
+      <h2>
+        Departments
+      </h2>
+
+      <p>
+        Manage departments and their faculties.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="primary-button"
+      id="addDepartmentButton"
+    >
+      + Add Department
+    </button>
+
+  </div>
+
+
+  <div
+    class="academic-grid"
+    id="departmentGrid"
+  >
+
+    <div class="empty-state">
+
+      <span class="empty-icon">
+        🏢
+      </span>
+
+      <h3>
+        No departments loaded
+      </h3>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =======================================================
+      PROGRAMMES SECTION
+======================================================= -->
+
+<section
+  class="dashboard-section"
+  id="section-programmes"
+>
+
+  <div class="section-header-large">
+
+    <div>
+
+      <span class="section-kicker">
+        Academic Structure
+      </span>
+
+      <h2>
+        Programmes
+      </h2>
+
+      <p>
+        Manage academic programmes.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="primary-button"
+      id="addProgrammeButton"
+    >
+      + Add Programme
+    </button>
+
+  </div>
+
+
+  <div
+    class="academic-grid"
+    id="programmeGrid"
+  >
+
+    <div class="empty-state">
+
+      <span class="empty-icon">
+        🎓
+      </span>
+
+      <h3>
+        No programmes loaded
+      </h3>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =================================================
+     REPORTS SECTION
+================================================== -->
+
+<section
+  class="dashboard-section"
+  id="section-reports"
+>
+
+  <div class="section-header-large">
+
+    <div>
+
+      <span class="section-kicker">
+        Analytics
+      </span>
+
+      <h2>
+        Reports
+      </h2>
+
+      <p>
+        View and generate institutional reports.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <div class="reports-grid">
+
+
+    <button
+      type="button"
+      class="report-card"
+      data-report="students"
+    >
+
+      <span class="report-icon">
+        👨‍🎓
+      </span>
+
+      <h3>
+        Student Report
+      </h3>
+
+      <p>
+        Student statistics and academic information.
+      </p>
+
+    </button>
+
+
+    <button
+      type="button"
+      class="report-card"
+      data-report="clearance"
+    >
+
+      <span class="report-icon">
+        📋
+      </span>
+
+      <h3>
+        Clearance Report
+      </h3>
+
+      <p>
+        Clearance progress and completion statistics.
+      </p>
+
+    </button>
+
+
+    <button
+      type="button"
+      class="report-card"
+      data-report="officers"
+    >
+
+      <span class="report-icon">
+        👮
+      </span>
+
+      <h3>
+        Officer Report
+      </h3>
+
+      <p>
+        Officer activity and access information.
+      </p>
+
+    </button>
+
+
+    <button
+      type="button"
+      class="report-card"
+      data-report="activity"
+    >
+
+      <span class="report-icon">
+        📝
+      </span>
+
+      <h3>
+        Activity Report
+      </h3>
+
+      <p>
+        Administrative activity and audit records.
+      </p>
+
+    </button>
+
+
+  </div>
+
+</section>
+
+<!-- =================================================
+     ACTIVITY LOG
+================================================== -->
+
+<section
+  class="dashboard-section"
+  id="section-activity"
+>
+
+  <div class="section-header-large">
+
+    <div>
+
+      <span class="section-kicker">
+        Security & Audit
+      </span>
+
+      <h2>
+        Activity Log
+      </h2>
+
+      <p>
+        Monitor administrative activities within your institution.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="secondary-button"
+      id="refreshActivityButton"
+    >
+      ↻ Refresh
+    </button>
+
+  </div>
+
+
+  <div class="dashboard-panel table-panel">
+
+    <div class="activity-filter-bar">
+
+      <div class="search-box">
+
+        <span>
+          🔍
+        </span>
+
+        <input
+          type="search"
+          id="activitySearch"
+          placeholder="Search activity..."
+        >
+
+      </div>
+
+
+      <select
+        id="activityFilter"
+        class="filter-select"
+      >
+
+        <option value="all">
+          All Activities
+        </option>
+
+        <option value="student">
+          Students
+        </option>
+
+        <option value="officer">
+          Officers
+        </option>
+
+        <option value="admin">
+          Administrators
+        </option>
+
+        <option value="clearance">
+          Clearance
+        </option>
+
+        <option value="settings">
+          Settings
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <div class="activity-log-list">
+
+      <div
+        id="activityLogList"
+        class="activity-log-container"
+      >
+
+        <div class="empty-state">
+
+          <span class="empty-icon">
+            📝
+          </span>
+
+          <h3>
+            No activity records
+          </h3>
+
+          <p>
+            Administrative activities will appear here.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =================================================
+     INSTITUTION SETTINGS
+================================================== -->
+
+<section
+  class="dashboard-section"
+  id="section-settings"
+>
+
+  <div class="section-header-large">
+
+    <div>
+
+      <span class="section-kicker">
+        Institution Configuration
+      </span>
+
+      <h2>
+        Institution Settings
+      </h2>
+
+      <p>
+        Manage your institution's identity and system configuration.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- BRANDING -->
+
+  <div class="settings-card">
+
+    <div class="settings-card-header">
+
+      <div>
+
+        <h3>
+          Institution Branding
+        </h3>
+
+        <p>
+          These settings control the appearance of your platform.
+        </p>
+
+      </div>
+
+      <span class="settings-icon">
+        🎨
+      </span>
+
+    </div>
+
+
+    <div class="branding-preview">
+
+      <div
+        class="branding-logo-preview"
+        id="settingsLogoPreviewWrapper"
+      >
+
+        <img
+          src="logo.png"
+          id="settingsInstitutionLogo"
+          data-institution-logo="true"
+          alt="Institution Logo"
+        >
+
+      </div>
+
+
+      <div class="branding-details">
+
+        <strong
+          id="settingsInstitutionName"
+        >
+          Loading...
+        </strong>
+
+        <span
+          id="settingsInstitutionShortName"
+        >
+          Loading...
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <div class="color-preview-row">
+
+
+      <div class="color-preview-item">
+
+        <span>
+          Primary Color
+        </span>
+
+        <div class="color-value">
+
+          <span
+            class="color-box"
+            id="primaryColorBox"
+          ></span>
+
+          <code
+            id="primaryColorText"
+          >
+            #0F2D6B
+          </code>
+
+        </div>
+
+      </div>
+
+
+      <div class="color-preview-item">
+
+        <span>
+          Secondary Color
+        </span>
+
+        <div class="color-value">
+
+          <span
+            class="color-box"
+            id="secondaryColorBox"
+          ></span>
+
+          <code
+            id="secondaryColorText"
+          >
+            #D4AF37
+          </code>
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+
+    <div class="settings-action-row">
+
+      <button
+        type="button"
+        class="primary-button"
+        id="editBrandingButton"
+      >
+        Edit Branding
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- GENERAL SETTINGS -->
+
+  <div class="settings-grid">
+
+
+    <div class="settings-card compact">
+
+      <div class="settings-card-header">
+
+        <div>
+
+          <h3>
+            Academic Sessions
+          </h3>
+
+          <p>
+            Configure current academic sessions.
+          </p>
+
+        </div>
+
+        <span class="settings-icon">
+          🎓
+        </span>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="secondary-button full-width"
+        id="academicSettingsButton"
+      >
+        Manage Academic Settings
+      </button>
+
+    </div>
+
+
+    <div class="settings-card compact">
+
+      <div class="settings-card-header">
+
+        <div>
+
+          <h3>
+            Clearance Settings
+          </h3>
+
+          <p>
+            Configure clearance behavior.
+          </p>
+
+        </div>
+
+        <span class="settings-icon">
+          📋
+        </span>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="secondary-button full-width"
+        id="clearanceSettingsButton"
+      >
+        Manage Clearance Settings
+      </button>
+
+    </div>
+
+
+    <div class="settings-card compact">
+
+      <div class="settings-card-header">
+
+        <div>
+
+          <h3>
+            Student Verification
+          </h3>
+
+          <p>
+            Configure student verification.
+          </p>
+
+        </div>
+
+        <span class="settings-icon">
+          🔐
+        </span>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="secondary-button full-width"
+        id="verificationSettingsButton"
+      >
+        Verification Settings
+      </button>
+
+    </div>
+
+
+    <div class="settings-card compact">
+
+      <div class="settings-card-header">
+
+        <div>
+
+          <h3>
+            Notifications
+          </h3>
+
+          <p>
+            Configure institution notifications.
+          </p>
+
+        </div>
+
+        <span class="settings-icon">
+          🔔
+        </span>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="secondary-button full-width"
+        id="notificationSettingsButton"
+      >
+        Notification Settings
+      </button>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+<!-- =================================================
+     PROFILE SECTION
+================================================== -->
+
+<section
+  class="dashboard-section"
+  id="section-profile"
+>
+
+  <div class="section-header-large">
+
+    <div>
+
+      <span class="section-kicker">
+        Account
+      </span>
+
+      <h2>
+        My Profile
+      </h2>
+
+      <p>
+        Manage your Super Admin account.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <div class="profile-page-card">
+
+
+    <div class="profile-large-avatar">
+
+      <span id="profileAvatar">
+        SA
+      </span>
+
+    </div>
+
+
+    <div class="profile-information">
+
+      <h3
+        id="profileFullName"
+      >
+        Loading...
+      </h3>
+
+
+      <span
+        class="role-badge"
+        id="profileRole"
+      >
+        Super Admin
+      </span>
+
+
+      <div class="profile-detail-list">
+
+
+        <div>
+
+          <span>
+            Email
+          </span>
+
+          <strong
+            id="profileEmail"
+          >
+            Loading...
+          </strong>
+
+        </div>
+
+
+        <div>
+
+          <span>
+            Institution
+          </span>
+
+          <strong
+            id="profileInstitution"
+          >
+            Loading...
+          </strong>
+
+        </div>
+
+
+        <div>
+
+          <span>
+            Access Level
+          </span>
+
+          <strong
+            id="profileAccessLevel"
+          >
+            Loading...
+          </strong>
+
+        </div>
+
+
+      </div>
+
+
+      <div class="profile-actions">
+
+        <button
+          type="button"
+          class="primary-button"
+          id="editProfileButton"
+        >
+          Edit Profile
+        </button>
+
+
+        <button
+          type="button"
+          class="secondary-button"
+          id="changePasswordButton"
+        >
+          Change Password
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+</main>
+
+
+<!-- ===================================================
+     FOOTER
+==================================================== -->
+
+<footer class="dashboard-footer">
+
+  <div>
+
+    <strong
+      id="footerInstitutionName"
+    >
+      Online Clearance Management System
+    </strong>
+
+    <span>
+      Secure Digital Student Services
+    </span>
+
+  </div>
+
+
+  <div>
+
+    <span>
+
+      ©
+
+      <span
+        id="currentYear"
+      ></span>
+
+      All Rights Reserved.
+
+    </span>
+
+  </div>
+
+</footer>
+
+
+</div>
+
+
+<!-- =====================================================
+     NOTIFICATION PANEL
+====================================================== -->
+
+<div
+  class="notification-panel"
+  id="notificationPanel"
+>
+
+  <div class="notification-panel-header">
+
+    <div>
+
+      <h3>
+        Notifications
+      </h3>
+
+      <span>
+        Recent system notifications
+      </span>
+
+    </div>
+
+
+    <button
+      type="button"
+      id="closeNotificationPanel"
+    >
+      ×
+    </button>
+
+  </div>
+
+
+  <div
+    class="notification-list"
+    id="notificationList"
+  >
+
+    <div class="empty-state small">
+
+      <span class="empty-icon">
+        🔔
+      </span>
+
+      <p>
+        No new notifications.
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     PROFILE DROPDOWN
+====================================================== -->
+
+<div
+  class="profile-dropdown"
+  id="profileDropdown"
+>
+
+  <button
+    type="button"
+    data-profile-action="profile"
+  >
+    👤 My Profile
+  </button>
+
+
+  <button
+    type="button"
+    data-profile-action="settings"
+  >
+    ⚙️ Institution Settings
+  </button>
+
+
+  <div class="dropdown-divider"></div>
+
+
+  <button
+    type="button"
+    data-profile-action="logout"
+    class="dropdown-logout"
+  >
+    🚪 Logout
+  </button>
+
+</div>
+
+
+<!-- =====================================================
+     LOADING SCREEN
+====================================================== -->
+
+<div
+  class="dashboard-loading"
+  id="dashboardLoading"
+>
+
+  <div class="loading-card">
+
+    <div class="loading-spinner"></div>
+
+    <h3>
+      Loading Dashboard
+    </h3>
+
+    <p>
+      Please wait while your institution data is loaded.
+    </p>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     MODAL CONTAINER
+====================================================== -->
+
+<div
+  class="modal-overlay hidden"
+  id="modalOverlay"
+>
+
+  <div
+    class="modal-card"
+    id="modalCard"
+  >
+
+    <button
+      type="button"
+      class="modal-close"
+      id="modalClose"
+      aria-label="Close"
+    >
+      ×
+    </button>
+
+
+    <div id="modalContent"></div>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script type="module" src="super-admin-dashboard.js">
+    
+</script>
+
+
+<!-- =====================================================
+     SERVICE WORKER
+====================================================== -->
+
+<script>
+
+  if ("serviceWorker" in navigator) {
+
+    window.addEventListener(
+      "load",
+      () => {
+
+        navigator.serviceWorker
+          .register("service-worker.js")
+          .catch(
+            error => {
+
+              console.warn(
+                "Service worker registration failed:",
+                error
+              );
+
+            }
+          );
+
+      }
+    );
+
+  }
+
+</script>
+
+
+</div>
+
+</body>
+
+</html>
